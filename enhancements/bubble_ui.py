@@ -35,6 +35,7 @@ class Bubble(QWidget):
         self.setWindowTitle("白龙娘 · 对话气泡")
         self.scale_percent = 100
         self.base_width = 256
+        self.is_direct_reply = False
         self.is_task_bubble = self.is_task_progress = self.is_size_preview = self.is_quota_result = False
         self.layout = QVBoxLayout(self)
         self.close_button = tool("close", "关闭气泡", 24)
@@ -210,6 +211,7 @@ class Bubble(QWidget):
         return view
 
     def begin(self, width, task=False, side=False, preview=False):
+        self.is_direct_reply = False
         self.clear()
         self.is_size_preview = preview
         self.is_task_bubble = task

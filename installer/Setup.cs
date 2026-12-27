@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Bailong Atelier Setup")]
 [assembly: AssemblyDescription("Local enhancement installer for Bailong Desktop Pet v0.5.1")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 namespace BailongAtelier {
     public class SetupWindow : Form {
         const string Official = "https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1";
@@ -127,7 +127,7 @@ namespace BailongAtelier {
             }
         }
         void Render() {
-            Text = T("白龙娘增强版安装助手", "Bailong Atelier Setup");
+            Text = T("白龙娘增强版安装助手", "Bailong Atelier Setup") + " " + Installer.Version;
             title.Text = done ? T("衣橱准备好啦", "Your wardrobe is ready") : T("安装白龙娘增强版", "Install Bailong Atelier");
             intro.Text = T("独立安装，保留原版桌宠和原有设置。", "A separate installation keeps your original pet intact.");
             language.Text = T("English", "简体中文");
@@ -149,7 +149,7 @@ namespace BailongAtelier {
             folder.Text = destination;
             browse.Text = done ? T("打开目录", "Open") : T("更改位置", "Change");
             browse.Enabled = !busy;
-            shortcut.Text = T("创建桌面快捷方式", "Create a desktop shortcut");
+            shortcut.Text = T("创建桌面快捷方式　", "Create a desktop shortcut for ") + ShortcutName;
             shortcut.Enabled = !busy;
             shortcut.Visible = !done;
             primary.Enabled = !busy || !job.Pause;
@@ -160,7 +160,7 @@ namespace BailongAtelier {
                 T("请选好两个原版压缩包。", "Select both original archives.");
             status.Text = done ? T("安装完成，右键桌宠可以打开控制面板。", "Installed. Right-click the pet for its controls.") :
                 busy ? T(statusZh,statusEn) : paused ? T("已暂停，完成的动作会保留。","Paused. Completed clips are saved.") : initial;
-            hint.Text = done ? T("设置里可以打开对话。对话和额度需要登录 Codex。", "Use 设置 to enable chat. Sign in to Codex for chat and quota.") :
+            hint.Text = done ? T("请先退出旧版，再启动新版。对话与额度需要登录 Codex。", "Exit the older version before launching. For chat and quota,\nsign in to Codex.") :
                 busy ? T("首次处理可能需要十几分钟，可以最小化窗口。\n完成后再次启动无需重新制作。", "You can minimize this window. The first run takes several\nminutes. Future launches reuse the results.") :
                 T("首次安装会下载约 157 MB 运行库，并在本机生成动作。\n建议预留 2 GB 空间。无需安装 Python。", "Setup downloads 157 MB of libraries and fits outfits locally.\nAllow 2 GB of free space. No Python installation needed.");
             filled.Width = D(596) * (done ? 100 : progress) / 100;
@@ -203,10 +203,11 @@ namespace BailongAtelier {
                 filled.Width = D(596) * value / 100;
             });
         }
+        string ShortcutName { get { return T("白龙娘增强版", "Bailong Atelier") + " " + Installer.Version; } }
         void MakeShortcut() {
             string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
             if (String.IsNullOrWhiteSpace(desktop)) throw new IOException();
-            string file = Path.Combine(desktop, T("白龙娘增强版.lnk", "Bailong Atelier.lnk"));
+            string file = Path.Combine(desktop, ShortcutName + ".lnk");
             if (File.Exists(file)) throw new IOException();
             dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
             dynamic link = shell.CreateShortcut(file);

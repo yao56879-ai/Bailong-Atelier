@@ -47,7 +47,7 @@ namespace BailongAtelier {
     public sealed class Installer {
         public static readonly Package[] Upstream = Package.Read("upstream.lock");
         public static readonly Package[] Runtime = Package.Read("runtime.lock");
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
         public const string Launcher = "BailongAtelier.exe";
         public const string Ready = "installed.version";
         public const string Owner = "atelier.version";
@@ -103,7 +103,9 @@ namespace BailongAtelier {
             if (package.Url.Host != "www.python.org" && package.Url.Host != "files.pythonhosted.org")
                 throw new InvalidDataException("Unknown package host");
             string cache = At("downloads/" + file);
-            foreach (var path in new [] { Path.Combine(Base, "deps", file), cache }) {
+            // Reuse only packages that match this release's pinned size and SHA-256.
+            string previous = Path.Combine(Root, "..", "1.0.0", "downloads", file);
+            foreach (var path in new [] { Path.Combine(Base, "deps", file), cache, previous }) {
                 if (package.Matches(path)) return path;
             }
             var request = (HttpWebRequest) WebRequest.Create(package.Url);

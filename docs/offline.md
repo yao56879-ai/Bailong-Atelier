@@ -4,6 +4,8 @@
 
 通常直接运行安装器就可以。只有自动下载失败，或目标电脑不能联网时，才需要准备下面的文件。
 
+从 1.0.0 升级时，先按[升级图解](quickstart.zh-CN.md)选择与旧版同级的安装目录。旧版已下载的运行包通过校验后可以复用。两个原版 ZIP 仍然需要。
+
 1. 用可以联网的电脑准备[主教程里的三个文件](../README.md)。保留两个原版 ZIP。
 2. 在安装器 EXE 旁边新建一个叫 `deps` 的文件夹。点下表的 8 个文件名，全部存到 `deps` 里。保留原名及扩展名，不用解压或双击。
 3. 把整个文件夹复制到目标电脑。双击 `BailongAtelier-Setup.exe`。文件完整、校验值匹配时，安装器直接使用本地运行库。缺少或损坏时才会尝试联网补齐。
@@ -12,6 +14,8 @@
 ## English
 
 The normal installer handles these dependencies automatically. Use this option if the download failed or you are installing on an offline PC.
+
+For an upgrade, follow the [illustrated guide](quickstart.en.md) to put 1.0.1 next to 1.0.0. Setup can reuse verified runtime downloads from the old version. You still need both original ZIPs.
 
 1. Download the three files in the [main guide](../README.en.md) on an internet-connected computer.
 2. Create a folder named `deps` beside Setup. Save all eight linked files below inside it without renaming, extracting or running them.

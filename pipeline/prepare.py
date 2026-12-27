@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import sys
 import time
 import zipfile
@@ -46,14 +47,38 @@ def write_layers(frames, target, name, detections):
         dest.writestr("anchors", json.dumps(anchors, separators=(",", ":")))
 
 
+def cached(root, name, count):
+    frames = root / "app/silk" / (name + ".zip")
+    fields = root / "app/atelier" / (name + ".loom")
+    receipt = fields.with_suffix(".ready")
+    try:
+        if receipt.read_text("ascii").split() == [str(count), sha(frames), sha(fields)]:
+            return frames, fields, receipt
+    except (OSError, UnicodeError):
+        pass
+    return None
+
+
 def build(root, clip, nets, count, offset, total):
     name = clip.stem
     frames = root / "app/silk" / (name + ".zip")
     fields = root / "app/atelier" / (name + ".loom")
     receipt = fields.with_suffix(".ready")
-    if receipt.is_file() and frames.is_file() and fields.is_file():
-        if receipt.read_text("ascii").split() == [str(count), sha(frames), sha(fields)]:
-            return
+    if cached(root, name, count):
+        return
+    # The frame and cloth format is unchanged since 1.0.0. Copy just these
+    # locally generated files. Never run code from the previous installation.
+    previous = root.parent / "1.0.0"
+    if previous != root and all(
+        (previous / marker).is_file() and (previous / marker).read_bytes() == b"1.0.0"
+        for marker in ("atelier.version", "installed.version")
+    ):
+        old = cached(previous, name, count)
+        if old:
+            for src, dest in zip(old, (frames, fields, receipt)):
+                shutil.copyfile(src, dest)
+            if cached(root, name, count):
+                return
     detections = []
     with zipfile.ZipFile(frames, "w") as archive:
         for i, raw in enumerate(rgba_frames(clip, 720)):

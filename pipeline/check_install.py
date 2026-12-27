@@ -32,6 +32,13 @@ def smoke(root):
         assert not widget.desktop_sync.timer.isActive()
         clips = {clip.name: clip for clip in widget.pinned_frames.values()}
         assert len(clips) == 35, len(clips)
+        for name, indices in (
+            ("move03left", (181, 182, 197, 209, 211, 212, 217)),
+            ("move03right", (205, 212, 217, 218, 221, 222, 223)),
+        ):
+            for i in indices:
+                for style in OUTFITS:
+                    assert not widget.clips.frame(clips[name], i, style).isNull()
         for clip in clips.values():
             for outfit in OUTFITS:
                 frame = widget.clips.frame(clip, len(clip) // 2, outfit)
@@ -47,6 +54,8 @@ def smoke(root):
         widget.chat.toggle()
         qt.processEvents()
         assert widget.chat.composer.isVisible()
+        assert not widget.chat.composer.details_button.isVisible()
+        assert not widget.chat.window.recover_button.isVisible()
         message = "衣橱已准备好。♡\n\n" + "附加的详细说明。" * 35
         widget.task_result("白龙娘", message, lambda: None)
         qt.processEvents()

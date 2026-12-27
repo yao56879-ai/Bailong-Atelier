@@ -12,7 +12,7 @@ OUT = ROOT / "dist"
 CSC = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
 SETUP = "BailongAtelier-Setup.exe"
 EXTENSIONS = (
-    "bubble_ui clip_store costumes loading_ui ornaments quota_strip "
+    "bubble_ui clip_store costumes head_pose loading_ui ornaments quota_strip "
     "reply_preview seasons ui_parts version wardrobe_ui"
 ).split()
 PIPELINE = "bespoke edges inference install prepare sleeves tailoring tracks check_install".split()
@@ -50,7 +50,7 @@ def content():
         *("enhancements/" + x + ".py" for x in EXTENSIONS),
         *("pipeline/" + x + ".py" for x in PIPELINE),
         *("models/" + x + ".onnx" for x in MODEL_NAMES),
-        *("integration/" + x + ".edits" for x in ("chat_ui", "chat_backend", "pet")),
+        *("integration/" + x + ".edits" for x in ("chat_ui", "chat_backend", "desktop_task_sync", "pet")),
     ]:
         yield ROOT / name, "atelier/" + name
     yield STAGE / "BailongAtelier.exe", "BailongAtelier.exe"

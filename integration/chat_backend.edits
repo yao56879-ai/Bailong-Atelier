@@ -4,7 +4,64 @@
            '给出最重要的答案或实际结果，有阻碍或需要主人操作时优先说清楚。'
            '这段会单独显示在桌面气泡里，不加标题、链接或列表。空一行后再写必要的详细内容。'
            '如果用户指定了严格的输出格式，按用户的格式回复。'
+@@ 55 1
+    def new(self, cwd, mode='work', *, folder_chosen=False):
+@@ 58 0
+        if folder_chosen:chat['folderChosen']=True
+@@ 85 1
+        self.finished_turn = None
+        self.last_error = None
+@@ 155 0
+        early=[]
+@@ 160 2
+                result=message.get('result') or {}
+                if method=='turn/start':
+                    # A streamed event can beat the RPC response. Bind the new ID
+                    # before consuming it, so an old completion cannot end this turn.
+                    self.turn_id=(result.get('turn') or {}).get('id')
+                    for event in early:self.event(event)
+                return result
+            if method=='turn/start':early.append(message)
+@@ 166 1
+            return False
+        current=p.get('turnId') or (p.get('turn') or {}).get('id')
+        if current and self.turn_id and current!=self.turn_id:return False
+@@ 168 1
+            self.turn_id = current or self.turn_id
 @@ 174 1
             self.emit('output', (self.transcript(), self.items[item_id]['text']))
-@@ 183 1
+@@ 182 2
+                prior=self.items.get(item_id,{})
+                self.items[item_id] = {'text': item.get('text') or prior.get('text',''),
+                                       'phase': item.get('phase') or prior.get('phase')}
                 self.emit('output', (self.transcript(), self.items[item_id]['text']))
+@@ 210 2
+        elif method == 'error':
+            if not p.get('willRetry',False):
+                self.last_error = (p.get('error') or {}).get('message') or 'Codex任务失败'
+            else:self.emit('progress','连接暂时中断，Codex 正在重试。')
+        else:return False
+        return True
+@@ 217 2
+        messages=[self.items[i] for i in self.order if self.items[i]['text'].strip()]
+        final=[m['text'] for m in messages if m.get('phase') in ('final_answer','final')]
+        if final:return '\n\n'.join(final)
+        return next((m['text'] for m in reversed(messages) if not m.get('phase')),'')
+@@ 241 3
+@@ 249 3
+            started=result.get('turn') or {}
+            self.turn_id = started.get('id') or self.turn_id
+            if started.get('status') in ('completed','failed','interrupted'):self.finished_turn=started
+            deadline=time.monotonic()+900
+            while self.finished_turn is None and not self.last_error:
+                if self.event(self.next(deadline)):deadline=time.monotonic()+900
+            if self.finished_turn is None:raise RuntimeError(self.last_error)
+@@ 257 1
+            for item in turn.get('items') or []:
+                if item.get('type')=='agentMessage' and (item.get('id') not in self.items or
+                        self.items[item['id']].get('text')!=item.get('text') or
+                        self.items[item['id']].get('phase')!=item.get('phase')):
+                    self.event({'method':'item/completed','params':{'item':item}})
+            text=self.final_text()
+            if not text:raise RuntimeError('Codex 未返回文字结果。')
+            return {'threadId': self.thread_id, 'text': text,

@@ -106,6 +106,8 @@ from reply_preview import reply_preview
             if self.panel:roots.append(self.panel)
 @@ 249 0
                   and not (self.panel and self.panel.isVisible())
+@@ 296 1
+        if self.speech_hidden() and not (self.bubble.is_task_progress or self.bubble.is_direct_reply or self.bubble.is_size_preview) and self.bubble.isVisible():self.bubble.hide()
 @@ 334 0
         if getattr(self,'panel',None) and self.panel.isVisible():self.panel.sync()
 @@ 390 2
@@ -144,9 +146,14 @@ from reply_preview import reply_preview
                     score += occupied.width() * occupied.height()
 @@ 602 0
         self.bubble.point_to(pet)
+@@ 610 1
+    def task_result(self,title,text,details,direct=False):
+@@ 612 1
+        if self.desktop_hidden() or (not direct and self.speech_hidden()):return
 @@ 614 1
         preview = reply_preview(text)
         self.bubble.task_result(title, preview, details)
+        self.bubble.is_direct_reply = direct
         self.position_bubble()
         self.bubble_timer.start(20_000)
 @@ 618 4
@@ -159,8 +166,10 @@ from reply_preview import reply_preview
                 return
 @@ 623 1
             self.bubble.fit_content()
+@@ 627 1
+    def task_completed(self,text,details,direct=False):
 @@ 632 1
-        self.task_result('白龙娘',text,details)
+        self.task_result('白龙娘',text,details,direct=direct)
 @@ 650 0
     def action_groups(self):
         work = [slot for slot in self.work_slots if slot and self.asset_path(slot).is_file()]

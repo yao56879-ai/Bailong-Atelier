@@ -3,6 +3,8 @@
 from zipfile import ZipFile
 import json
 from functools import lru_cache
+from math import sin, cos, radians
+from head_pose import head_pose, unit
 from PySide6.QtGui import QColor, QImage, QPainter, qRgba
 from ornaments import pieces
 
@@ -81,7 +83,11 @@ def palette(style):
         for k in range(16):
             colors.append(
                 qRgba(
-                    *(round(x + (y - x) * k / 15) for x, y in zip(a.getRgb()[:3], b.getRgb()[:3])), 255
+                    *(
+                        round(x + (y - x) * k / 15)
+                        for x, y in zip(a.getRgb()[:3], b.getRgb()[:3])
+                    ),
+                    255,
                 )
             )
     colors[112] = QColor("#" + keys[-1]).rgba()
@@ -100,7 +106,7 @@ def absorption(level):
 LIGHT = [absorption(i) for i in range(64)]
 
 
-@lru_cache(maxsize=30)
+@lru_cache(maxsize=36)
 def shade(style, part):
     original, rect = pieces(style)[part][:2]
     result = QImage(original.size(), QImage.Format.Format_ARGB32_Premultiplied)
@@ -145,7 +151,8 @@ class Tailor:
         light = indexed(values[count:], width, height, LIGHT)
         frame = original.convertToFormat(QImage.Format.Format_ARGB32_Premultiplied)
         kit = pieces(style)
-        cx, cy, angle, fx, fy, fp, nx, ny, np, wx, wy, wp, tilt = track
+        head = head_pose(clip, index, tracks)
+        nx, ny, np, wx, wy, wp, tilt = track[6:]
 
         def attach(part, x, y, rot, opacity=1, scale=1, aspect=1, shadow=False):
             if opacity < 0.06 or part not in kit:
@@ -179,27 +186,49 @@ class Tailor:
         p.scale(2, 2)
         for shadow in (True, False):
             attach("collar", nx, ny, tilt, np, 0.83 * fit, shadow=shadow)
-            attach("pin", fx, fy, angle * 0.70, fp, 0.92, shadow=shadow)
+            attach(
+                "pin",
+                head.pin_x,
+                head.pin_y,
+                head.roll * 0.70,
+                head.pin_opacity,
+                0.92,
+                head.pin_width,
+                shadow,
+            )
         # Preserve room for the tallest hats when the dragon jumps.
         if "hat" in kit:
+            cx, cy, angle = head.x, head.y, head.roll
             extent = kit["hat"][2]
             scale = min(1.0, max(0.7, (cy - 1) / extent))
-            # Profile flight reveals only the nearer horn. Foreshorten the comb
-            # across the crown and follow the scalp through the change of pose.
-            profile = 0.0
-            if clip == "move03left":
-                profile = max(0.0, min(1.0, (index - 71) / 15, (192 - index) / 9))
-            if style in ("spring", "moon", "national"):
-                aspect = 1.0 - 0.36 * profile
-                cx += profile * 12
-                cy += profile * 3
-            else:
-                aspect = 1.0 - 0.08 * profile
-                cx += profile * 11
+            facing = cos(radians(head.yaw))
+            side = sin(radians(head.yaw))
+            aspect = 1.0 - 0.08 * abs(side)
+            if style in ("moon", "national"):
+                aspect = 0.61 + 0.39 * abs(facing)
+                cx += side * 11
+                cy += abs(side) * 3
             if style == "spring":
                 cx = max(53, cx)
-            attach("hat", cx, max(cy, extent * scale + 1), angle, 1, scale, aspect, shadow=True)
-            p.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
-            attach("hat", cx, max(cy, extent * scale + 1), angle, 1, scale, aspect)
+            p.save()
+            p.translate(cx, max(cy, extent * scale + 1))
+            p.rotate(angle)
+            p.scale(scale, scale)
+            if style == "spring" and head.yaw:
+                parts = head.flowers()
+            else:
+                # Rear silhouettes retain the hat shape but hide front emblems.
+                front = unit((facing + 0.12) / 0.55) if "back" in kit else 1.0
+                parts = [("hat", 0, 0, front, aspect)]
+                if front < 1:
+                    parts.insert(0, ("back", 0, 0, 1, aspect))
+            for shadow in (True, False):
+                if not shadow:
+                    p.setCompositionMode(
+                        QPainter.CompositionMode.CompositionMode_SourceOver
+                    )
+                for part, x, y, opacity, width in parts:
+                    attach(part, x, y, 0, opacity, aspect=width, shadow=shadow)
+            p.restore()
         p.end()
         return frame

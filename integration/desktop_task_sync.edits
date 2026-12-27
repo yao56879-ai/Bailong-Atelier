@@ -1,0 +1,21 @@
+# desktop_task_sync.py · v0.5.1 · SHA-256 5ba58271acf3db17dc9d1126a5f7b0067699c8ad072dd8aefd08b7bd765c7960
+@@ 92 0
+    def direct_reply_visible(self):
+        return bool(self.pet.chat and (self.pet.chat.busy or
+                     (self.pet.bubble.is_direct_reply and self.pet.bubble.isVisible())))
+@@ 93 0
+        if self.direct_reply_visible():return False
+@@ 120 1
+            # Some older histories have manual replies after the snapshot.
+            # Only the first turn is owned by the desktop observer.
+            record.update(chat_id=chat['id'],chat=chat,turn=chat['turns'][0])
+@@ 127 0
+        else:turn.pop('error',None)
+@@ 157 1
+            # Store the final result now. Give the foreground response time on
+            # screen before showing the notification from a different task.
+            if not active and not record['finished'] and self.direct_reply_visible():
+                if fingerprint!=record['fingerprint']:self.history(snapshot,record)
+                record['fingerprint']=fingerprint;record['deferred']=True
+                continue
+            if fingerprint==record['fingerprint'] and not record.pop('deferred',False):
