@@ -35,7 +35,9 @@ Use a Windows 10 or 11 x64 PC with about 2 GB of free space. Open Downloads, mak
 
 ![Setup with both archives selected, a destination ending in 1.0.1 and the Install button at bottom right](setup.en.png)
 
-On a first install, Setup normally downloads about 157 MB of runtime libraries. It then processes 4,426 frames across 35 animations on your PC. Some take longer than others. You can minimize the window. If downloads fail, see [offline setup](offline.md).
+On a first install, Setup normally downloads about 157 MB of runtime libraries. If downloads fail, see [offline setup](offline.md).
+
+**Preparing the first set of outfits can take half an hour or longer.** Setup processes 4,426 frames across 35 animations on your PC. The percentage and frame count can stay still for a few minutes while Setup writes a long flight sequence to the cache. Leave Setup running. You can minimize it while you wait.
 
 To take a break, click **Pause** and wait for “Paused” before closing. Reopen Setup with the same ZIPs and installation folder. Completed animations that pass verification can be skipped. An unfinished animation starts over.
 

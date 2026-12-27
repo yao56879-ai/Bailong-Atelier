@@ -38,7 +38,7 @@ Use a Windows 10 or 11 x64 PC with about 2 GB of free space. You do not need to 
 
 1. Create a folder and save all three files in it. Wait for the downloads to finish.
 2. Double-click **BailongAtelier-Setup.exe**. Use the language button in the upper right if needed. Setup finds the two ZIPs beside it. If a file is missing, click **Select ZIP** next to the matching row.
-3. Leave **Create a desktop shortcut** checked and click **Install**. Setup verifies the archives, downloads about 157 MB of runtime libraries, then processes 4,426 frames across 35 animations on your PC. This can take more than ten minutes. You can minimize the window.
+3. Leave **Create a desktop shortcut** checked and click **Install**. Setup verifies the archives, downloads about 157 MB of runtime libraries, then processes 4,426 frames across 35 animations on your PC. **A first install can take half an hour or longer.** The progress bar may stay still for a few minutes while Setup writes a clip to the cache. You can minimize the window.
 4. When you see “Your wardrobe is ready”, click **Launch pet**. The control panel opens. Pick **劳动节** (Labor Day) and click **穿上这套** (Wear). Right-click the pet and choose **比心** (Make a heart) to see the outfit move.
 5. Next time, double-click the **Bailong Atelier 1.0.1** desktop shortcut or `BailongAtelier.exe` in the installation folder. You only need Setup for installation.
 
