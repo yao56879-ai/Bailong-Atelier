@@ -1,0 +1,254 @@
+# pet.py · v0.5.1 · SHA-256 8fad7bd14f8ec4e45cf7cbbdf8741919d97d1836ddd77e705873cf23be354586
+@@ 4 1
+from datetime import date
+@@ 13 0
+from clip_store import Clip, ClipStore
+from seasons import OUTFITS, holiday
+from bubble_ui import Bubble
+from reply_preview import reply_preview
+@@ 36 92
+@@ 141 0
+        self.clips=ClipStore(ROOT/'app/silk',self.frame_size)
+@@ 148 0
+        self.panel=None
+        self.daily_style=self.settings.value('outfit','white',type=str)
+        if self.daily_style not in OUTFITS:self.daily_style='white'
+        self.auto_dress=self.settings.value('autoOutfit',False,type=bool)
+        self.dress_override=self.settings.value('manualOutfitDay','',type=str)
+        self.outfit_date=date.today()
+        self.clips.style=self.outfit_for(self.outfit_date)
+        self.season_timer=QTimer(self);self.season_timer.setInterval(30000)
+        self.season_timer.timeout.connect(self.refresh_outfit);self.season_timer.start()
+@@ 172 1
+        QApplication.instance().screenRemoved.connect(self.recheck_screen)
+        opening=time.monotonic()
+@@ 174 2
+        # Keep all actions addressable immediately. Only requested pixels enter RAM.
+@@ 179 7
+        try:
+            for completed, item in enumerate(items, start=1):
+                # Do not flash a splash window on a fast disk. If reading is slow,
+                # the existing animated loader still reports actual clips ready.
+                if progress is None and QApplication.platformName()!='offscreen' and time.monotonic()-opening>.22:
+                    from loading_ui import LoadingWindow
+                    progress=LoadingWindow(len(items),self.frames[::6],self.current['durationMs'],self.screen())
+                    progress.setValue(completed-1)
+                    progress.show()
+                key = str(self.asset_path(item))
+                cb = progress.refresh if progress else None
+                self.pinned_frames[key] = self.load(item, cb)
+                self.cache.pop(key, None)
+                if progress is not None:
+                    progress.setValue(completed)
+                    QApplication.processEvents()
+        finally:
+            if progress is not None:
+                progress.close()
+@@ 191 0
+        from quota_strip import QuotaStrip
+        self.quota_strip=QuotaStrip(self)
+        self.quota_strip.refresh_requested.connect(self.refresh_quota)
+@@ 200 1
+        self.sync_opt_in = self.settings.value('syncCodexTasks', False, type=bool)
+        if QApplication.platformName() != "offscreen":
+            QTimer.singleShot(1500, self, self.refresh_quota)
+            if self.sync_opt_in:
+                self.desktop_sync.start()
+@@ 210 0
+    def opt_in_to_sync(self, enabled):
+        self.sync_opt_in = bool(enabled)
+        self.settings.setValue('syncCodexTasks', self.sync_opt_in)
+        if self.sync_opt_in:
+            self.desktop_sync.start()
+        else:
+            self.desktop_sync.stop()
+
+    def outfit_for(self,day):
+        if self.auto_dress and self.dress_override!=day.isoformat():
+            return holiday(day) or self.daily_style
+        return self.daily_style
+    def wear(self,style):
+        if style not in OUTFITS:raise ValueError('未知的装扮')
+        today=date.today()
+        self.daily_style=style
+        self.dress_override=today.isoformat() if self.auto_dress and holiday(today) else ''
+        self.settings.setValue('outfit',style)
+        self.settings.setValue('manualOutfitDay',self.dress_override)
+        self.refresh_outfit()
+    def set_auto_dress(self,enabled):
+        self.auto_dress=bool(enabled);self.dress_override=''
+        self.settings.setValue('autoOutfit',self.auto_dress)
+        self.settings.setValue('manualOutfitDay','')
+        self.refresh_outfit()
+    def refresh_outfit(self,day=None):
+        today=day or date.today()
+        style=self.outfit_for(today)
+        changed=today!=self.outfit_date or style!=self.clips.style
+        self.outfit_date=today
+        if style!=self.clips.style:
+            self.clips.style=style
+            if hasattr(self,'dock_visible_bounds'): del self.dock_visible_bounds
+            icon=QIcon(self.load(self.idles[0])[0])
+            self.setWindowIcon(icon);self.tray.setIcon(icon)
+            self.update()
+            if self.chat:self.chat.composer.set_portrait(self.load(self.idles[0])[0])
+        if self.panel and self.panel.isVisible():self.panel.sync(changed)
+    def show_panel(self):
+        from wardrobe_ui import WardrobePanel
+        self.note_interaction()
+        if self.panel is None:self.panel=WardrobePanel(self)
+        self.refresh_outfit()
+        self.panel.present()
+@@ 211 0
+        # All four shortcuts are independent of visibility, dress and dock state.
+@@ 212 8
+@@ 227 0
+            if self.panel:roots.append(self.panel)
+@@ 249 0
+                  and not (self.panel and self.panel.isVisible())
+@@ 334 0
+        if getattr(self,'panel',None) and self.panel.isVisible():self.panel.sync()
+@@ 390 2
+        screen.availableGeometryChanged.connect(self.ensure_on_screen)
+        self.recheck_screen()
+    def recheck_screen(self):
+        QTimer.singleShot(0,self,self.ensure_on_screen)
+@@ 406 1
+    def load(self,item,refresh=None):
+@@ 410 0
+        archive=self.clips.path/(path.stem+'.zip')
+        if archive.is_file():
+            clip=Clip(self.clips,archive)
+            self.cache[key]=clip
+            return clip
+@@ 420 0
+                        if refresh:refresh()
+@@ 429 0
+                if refresh:refresh()
+@@ 435 0
+                    if refresh:refresh()
+@@ 469 1
+                or any(w and w.isVisible() for w in (self.panel, getattr(self, "size_dialog", None),
+                                                     getattr(self, "bubble_settings_dialog", None)))):
+            return False
+@@ 579 7
+            position = clamp_position(QPoint(x, y), self.bubble.size(), area)
+            self.bubble.move(position)
+            self.bubble.point_to(visible);return
+@@ 591 0
+        if not self.bubble.is_quota_result:candidates=candidates[2:]+candidates[:2]
+@@ 600 0
+            if hasattr(self,'quota_strip') and self.quota_strip.isVisible():
+                occupied = self.quota_strip.frameGeometry() & QRect(x, y, width, height)
+                if not occupied.isEmpty():
+                    score += occupied.width() * occupied.height()
+@@ 602 0
+        self.bubble.point_to(pet)
+@@ 614 1
+        preview = reply_preview(text)
+        self.bubble.task_result(title, preview, details)
+        self.position_bubble()
+        self.bubble_timer.start(20_000)
+@@ 618 4
+        text=reply_preview(text)
+        if self.bubble.isVisible() and self.bubble.is_task_progress:
+            view=self.bubble.result_view
+            self.bubble.details=details
+            if (title, text) == (self.bubble.result_title.text(), view.toPlainText()):
+                self.bubble_timer.start(12000)
+                return
+@@ 623 1
+            self.bubble.fit_content()
+@@ 632 1
+        self.task_result('白龙娘',text,details)
+@@ 650 0
+    def action_groups(self):
+        work = [slot for slot in self.work_slots if slot and self.asset_path(slot).is_file()]
+        return (('互动',self.variants),('工作',work),('待机',self.idles+self.extra_idles),
+                ('移动',sorted(self.movement_slots,key=lambda m:(m['number'],m.get('sourceFacing','right')))))
+
+    def perform_action(self,category,item):
+        if self.manual_hidden:self.set_manual_hidden(False)
+        self.undock()
+        if category=='移动':return self.start_movement(item,manual=True)
+        if category=='待机':self.preview_idle(item)
+        else:self.choose(item)
+        return True
+
+@@ 651 0
+        from ui_parts import icon, FONT
+@@ 652 5
+        menu.setWindowTitle('白龙娘')
+        menu.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+        menu.setStyleSheet(f'''
+          QMenu {{font-family:{FONT};font-size:14px;color:#382b4e;
+                 background:#fffefe;border:1px solid #d9cfe8;border-radius:11px;padding:5px;}}
+          QMenu::item {{padding:8px 29px 8px 19px;border-radius:7px;}}
+          QMenu::item:selected {{background:#f0eafb;color:#573189;}}
+          QMenu::icon {{left:9px;}}
+          QMenu::separator {{height:1px;margin:5px 9px;background:#eee8f5;}}
+        ''')
+        panel=menu.addAction(icon('sliders','#64409f'),'控制面板')
+        panel.triggered.connect(self.show_panel)
+@@ 658 36
+        by_id={item['id']:item for item in self.variants}
+        for key,symbol in (('08','hug'),('20','heart'),('18','spark')):
+            item=by_id.get(key)
+            if not item:continue
+            action=menu.addAction(icon(symbol,'#8057af'),item['name'])
+            action.triggered.connect(lambda checked=False, chosen=item: self.perform_action('互动', chosen))
+@@ 695 0
+
+    def show_local_about(self):
+        QMessageBox.information(self.panel or self,'关于白龙娘',
+            f'白龙娘桌宠  {VERSION}\n\n'
+            '增强工具基于 jingh12312-rgb 的原版 v0.5.1，在本机单独运行。\n'
+            '衣橱支持试穿和节日自动换装。动作页可随时播放全部动作。\n\n'
+            '周额度每两分钟刷新一次。读取失败时保留最近一次结果并标记缓存，'
+            '重置后等待服务端确认。显示条会跟随桌宠移动，不拦截鼠标。')
+@@ 839 1
+        self.say('我来看看还剩多少额度…',0)
+@@ 843 1
+        self.quota_generation=token;self.start_quota_worker()
+    def start_quota_worker(self):
+        self.worker = QuotaWorker(self)
+        self.quota_inflight = True
+        if self.panel and self.panel.isVisible():self.panel.sync_quota()
+@@ 845 0
+    def refresh_quota(self):
+        if self.quota_inflight:
+            return
+        self.quota_generation=None;self.start_quota_worker()
+@@ 847 0
+        self.quota_strip.accept(windows)
+@@ 852 0
+        self.quota_strip.failed()
+@@ 908 0
+        self.season_timer.stop()
+        if self.panel:self.panel.close()
+        self.quota_strip.shutdown()
+        for clip in self.pinned_frames.values():
+            if isinstance(clip,Clip):clip.archive.close()
+        self.clips.close()
+@@ 917 2
+        from check_install import smoke
+        smoke(ROOT)
+        return 0
+@@ 930 1
+    if socket.waitForConnected(150):
+        socket.write(b'wardrobe' if '--wardrobe' in sys.argv else b'show')
+        socket.waitForBytesWritten(400)
+        socket.disconnectFromServer()
+        return 0
+@@ 935 0
+            wardrobe=False
+@@ 937 0
+                if not connection.bytesAvailable():connection.waitForReadyRead(150)
+                wardrobe |= bytes(connection.readAll())==b'wardrobe'
+@@ 938 0
+            if wardrobe:
+                pet.show_panel()
+                return
+@@ 949 0
+        if server.hasPendingConnections():QTimer.singleShot(0,reveal_existing_pet)
+        if '--wardrobe' in sys.argv:QTimer.singleShot(0,pet.show_panel)

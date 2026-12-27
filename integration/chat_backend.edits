@@ -1,0 +1,10 @@
+# chat_backend.py · v0.5.1 · SHA-256 04cbab67bd909f4416c004f0380f3dad5e671fd6e69b9bdfe850fa8ddf28f25e
+@@ 22 1
+           '短回答直接说重点。长回复先单独写一小段自然的中文，最多两句话、约五十字，'
+           '给出最重要的答案或实际结果，有阻碍或需要主人操作时优先说清楚。'
+           '这段会单独显示在桌面气泡里，不加标题、链接或列表。空一行后再写必要的详细内容。'
+           '如果用户指定了严格的输出格式，按用户的格式回复。'
+@@ 174 1
+            self.emit('output', (self.transcript(), self.items[item_id]['text']))
+@@ 183 1
+                self.emit('output', (self.transcript(), self.items[item_id]['text']))
