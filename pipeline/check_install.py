@@ -32,6 +32,18 @@ def smoke(root):
         assert not widget.desktop_sync.timer.isActive()
         clips = {clip.name: clip for clip in widget.pinned_frames.values()}
         assert len(clips) == 35, len(clips)
+        from head_pose import motion
+
+        for name, clip in clips.items():
+            assert len(motion(name)) == len(clip)
+        for name, i in (("move03left", 37), ("move03right", 92)):
+            clip = clips[name]
+            for style in OUTFITS:
+                if style == "white":
+                    continue
+                image = widget.clips.frame(clip, i, style).toImage()
+                widget.clips.cache.clear()
+                assert widget.clips.frame(clip, i - 1, style).toImage() == image
         for name, indices in (
             ("move03left", (181, 182, 197, 209, 211, 212, 217)),
             ("move03right", (205, 212, 217, 218, 221, 222, 223)),
@@ -59,7 +71,9 @@ def smoke(root):
         message = "衣橱已准备好。♡\n\n" + "附加的详细说明。" * 35
         widget.task_result("白龙娘", message, lambda: None)
         qt.processEvents()
-        assert widget.bubble.result_view.toPlainText() == reply_preview(message) == "衣橱已准备好。♡"
+        assert (
+            widget.bubble.result_view.toPlainText() == reply_preview(message) == "衣橱已准备好。♡"
+        )
     finally:
         widget.close()
         qt.processEvents()

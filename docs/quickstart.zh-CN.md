@@ -1,17 +1,22 @@
-# 第一次装白龙娘，或从 1.0.0 升级
+# 白龙娘衣橱 1.0.2 安装与升级
 
-[返回中文主页](../README.md) · [English instructions](quickstart.en.md) · [v1.0.1 发布页](https://github.com/yao56879-ai/Bailong-Atelier/releases/tag/v1.0.1)
+[中文主页](../README.md) · [English instructions](quickstart.en.md) · [本版发布页](https://github.com/yao56879-ai/Bailong-Atelier/releases/tag/v1.0.2) · [下载修复前后对比视频](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Before-After.mp4)
 
-**已经装过增强版 1.0.0？** 先看下面的升级步骤。第一次用，或只装过原作者的桌宠，请直接从[下载三个文件](#下载三个文件)开始。
+| 你现在的情况 | 从哪里开始 |
+| --- | --- |
+| 第一次用，或只有原作者的白龙桌宠 | [下载三个文件](#下载三个文件) |
+| 已装白龙娘增强版 1.0.1 或 1.0.0 | [升级到新版](#升级到新版)，原来的两个 ZIP 可以接着用 |
+| 已装好 1.0.2，想看头饰和袖口的变化 | [验证换装效果](#验证换装效果) |
 
-## 从 1.0.0 升级
+## 升级到新版
 
 1. 等正在做的任务结束。右键龙娘，选 **控制面板 → 设置 → 退出桌宠**。只关面板，旧版还会留在托盘里。
-2. [下载新版安装器](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.1/BailongAtelier-Setup.exe)，单独建个文件夹放它。把之前的两个原版 v0.5.1 ZIP 也放进来，或者稍后在安装器里选择。丢了哪个就从下表补哪个。
-3. 双击新下载的 EXE。上次用默认位置的，这次也用默认位置。如果旧版在 `D:\Apps\BailongAtelier\1.0.0`，点 **更改位置**，只选 `D:\Apps`。确认窗口里显示的完整路径以 `BailongAtelier\1.0.1` 结尾。
-4. 接着看[开始安装](#开始安装)。和旧版放在同一层时，安装器会检查旧运行包和动作缓存。通过校验的部分可以复用，其余部分会重新准备。
+2. [下载 1.0.2 安装器](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Setup.exe)，放到新文件夹里。把之前的两个原版 v0.5.1 ZIP 放到旁边。缺哪个就从[下表](#下载三个文件)补哪个。
+3. 双击新版 EXE。上次用了默认位置，这次也保留默认位置。假如旧版装在 `D:\Apps\BailongAtelier\1.0.1`，点 **更改位置**，只选 `D:\Apps`。看到新路径以 `BailongAtelier\1.0.2` 结尾就对了。
+4. 接着看[开始安装](#开始安装)。新旧目录并排时，安装器会核对旧版文件。能复用的动作会很快跳过，其中六段衣料会重新处理。没有通过校验的动作会从原版重新制作。
+5. 启动 **白龙娘增强版 1.0.2**。如果帽子还是跟以前一样晃，先确认打开了带 **1.0.2** 的新快捷方式，且旧版已退出。
 
-两个增强版共用偏好和聊天历史。旧程序仍在原处。想临时回到旧版，先退出 1.0.1，再用旧快捷方式启动 1.0.0。切回旧程序不会把历史还原到升级前。原作者的桌宠保持独立。
+**想换回旧版**，先退出 1.0.2，再用原来的快捷方式启动 1.0.1 或 1.0.0。几个增强版共用偏好和聊天历史，切换版本不会撤回新消息。原作者的桌宠独立保留。
 
 ## 下载三个文件
 
@@ -19,13 +24,13 @@
 
 | 点击下载 | 下载好后怎么认 |
 | --- | --- |
-| [① 增强版安装器](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.1/BailongAtelier-Setup.exe) | `BailongAtelier-Setup.exe`，约 11 MB。只需双击这个文件 |
+| [① 增强版安装器](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Setup.exe) | `BailongAtelier-Setup.exe`，约 11 MB。只需双击这个文件 |
 | [② 原作者的 Windows 版和角色动画](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/download/v0.5.1/bailong-desktop-pet-v0.5.1-windows-x64-webm.zip) | `bailong-desktop-pet-v0.5.1-windows-x64-webm.zip`，约 237 MB |
 | [③ 原作者提供的源码包](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/download/v0.5.1/bailong-desktop-pet-v0.5.1-source.zip) | `bailong-desktop-pet-v0.5.1-source.zip`，约 114 KB |
 
-**两个 ZIP 都保持压缩状态。** 如果点链接没开始下载，在[增强版发布页](https://github.com/yao56879-ai/Bailong-Atelier/releases/tag/v1.0.1)和[原作者 v0.5.1 发布页](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1)展开 **Assets**，按上表找文件。第三个文件一定要选名字以 `-source.zip` 结尾的那个。GitHub 自带的 `Source code (zip)` 和绿色 **Code → Download ZIP** 不能代替它。
+**两个 ZIP 都保持压缩状态。** 如果点链接没开始下载，在[增强版发布页](https://github.com/yao56879-ai/Bailong-Atelier/releases/tag/v1.0.2)和[原作者 v0.5.1 发布页](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1)展开 **Assets**，按上表找文件。第三个文件一定要选名字以 `-source.zip` 结尾的那个。GitHub 自带的 `Source code (zip)` 和绿色 **Code → Download ZIP** 不能代替它。
 
-> 这是未签名的社区安装器。核对下载来源时，可在文件夹空白处右键打开终端，运行 `Get-FileHash .\BailongAtelier-Setup.exe -Algorithm SHA256`，把结果和[本版校验文件](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.1/SHA256SUMS.txt)中的 64 位字符逐一核对。大小写不影响结果。如果不同，请停止安装。请保持 Windows 安全防护开启。
+> 这是未签名的社区安装器。核对下载来源时，可在文件夹空白处右键打开终端，运行 `Get-FileHash .\BailongAtelier-Setup.exe -Algorithm SHA256`，把结果和[本版校验文件](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/SHA256SUMS.txt)中 `BailongAtelier-Setup.exe` 那一行的 64 位字符逐一核对。大小写不影响结果。如果不同，请停止安装。请保持 Windows 安全防护开启。
 
 ## 开始安装
 
@@ -33,11 +38,13 @@
 2. 对照下图看两行 ZIP 文件名。空了一行就点旁边的 **选择 ZIP**。安装位置按自己电脑显示的为准，图里的 D 盘仅作示例。
 3. 勾选 **创建桌面快捷方式**，点右下角 **开始安装**。
 
-![两个文件都选好了，安装位置末尾为 1.0.1，右下角是开始安装](setup.zh.png)
+![两个文件都选好了，安装位置末尾为 1.0.2，右下角是开始安装](setup.zh.png)
 
 第一次安装通常还要联网下载约 157 MB 运行库。如果下载失败，按[离线安装说明](offline.md)准备运行库。
 
 **看到“在本机制作衣服与动作”后，第一次可能要等半小时或更久。** 电脑会逐帧处理 35 段动作，共 4,426 帧。制作较长的飞行动作时，百分比和帧数有时会停几分钟，等当前动作写入缓存后再继续。可以最小化窗口，不要重复打开安装器。
+
+![制作过程示例，进度条下方显示当前帧数，右侧是暂停安装](busy.zh.png)
 
 需要中途离开时，点 **暂停安装**，等到“已暂停”再关闭。重新打开安装器时选择同样的两个 ZIP 和安装位置。已完成且校验通过的动作可以跳过，没完成的那段会重新做。
 
@@ -45,10 +52,26 @@
 
 看到“衣橱准备好啦”，点 **启动白龙娘**。若没有桌面快捷方式，先点 **打开目录**，以后双击那里的 `BailongAtelier.exe`。
 
+## 验证换装效果
+
+不安装也能看[同帧慢放对比视频](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Before-After.mp4)（MP4，约 15 MB，28 秒）。下载后双击播放。左边是修复前，右边是修复后。
+
+| 进度 | 观察哪里 |
+| --- | --- |
+| 00:00 | 劳动节起飞。停顿时看安全帽和耳边齿轮是否还在动。 |
+| 00:03 | 春节空中转身。看花梳和小花如何跟随两只龙角换边。 |
+| 00:08 | 圣诞节飞到最高点。看帽尖形状。 |
+| 00:11 | 万圣节歪头靠向抱枕。看帽檐角度。 |
+| 00:14 | 中秋节抱尾巴。看白色尾尖经过袖口。 |
+| 00:17 | 国庆节比心。看手指之间的亮光。 |
+| 00:21 | 劳动节交叉手臂。看金色袖口遮住腰带。 |
+| 00:24 | 劳动节向右跑。看手臂掠过胸前的领结和工具袋。 |
+
+**自己试一下**　右键桌宠，打开 **控制面板 → 衣橱**。选 **劳动节 → 穿上这套**，然后进 **动作 → 移动**，点 **向右飞** 或 **向右跑**。点 **再播一次** 可以慢慢观察。换成 **春节**，再试 **向左飞**，就能看见两侧花饰跟着转头。
+
 ## 每天怎么用
 
-- **启动**　双击桌面上带版本号的 **白龙娘增强版 1.0.1**。英文安装界面创建的名字是 **Bailong Atelier 1.0.1**。默认安装目录是 `%LOCALAPPDATA%\BailongAtelier\1.0.1`，可整行粘贴到文件资源管理器地址栏。
-- **试试转身**　右键龙娘进入 **控制面板 → 衣橱**，选 **春节 → 穿上这套**。进入 **动作 → 移动**，点 **向左飞** 或 **向右飞**。转到背面时，两侧花饰会跟着龙角换边。点 **再播一次** 可以重看。
+- **启动**　双击桌面上带版本号的 **白龙娘增强版 1.0.2**。英文安装界面创建的名字是 **Bailong Atelier 1.0.2**。默认安装目录是 `%LOCALAPPDATA%\BailongAtelier\1.0.2`，可整行粘贴到文件资源管理器地址栏。
 - **换回平时的衣服**　选 **白色原装 → 穿上这套**。希望节日自动换衣服，就在衣橱里开启 **节日自动换装**。
 - **退出**　点 **控制面板 → 设置 → 退出桌宠**。看不到龙娘时，先在任务栏右下角展开隐藏图标，右键托盘里的龙娘打开控制面板。
 

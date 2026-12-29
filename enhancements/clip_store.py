@@ -92,6 +92,12 @@ class ClipStore:
 
     def frame(self, clip, index, style, size=None):
         size = size or self.size
+        if style != "white":
+            # Keep the drawing and the fitted layers on the same frame, even
+            # after skipping frames or reopening a preview.
+            from head_pose import motion
+
+            index = motion(clip.name)[index].source
         key = (clip.name, index, style, size)
         if key in self.cache:
             self.cache.move_to_end(key)

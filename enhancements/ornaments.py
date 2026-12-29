@@ -42,9 +42,7 @@ def render(rect, art):
     raster = QImage.fromData(text.encode(), "SVG")
     if raster.isNull():
         raise RuntimeError("节日服饰矢量图无法读取")
-    return raster.convertToFormat(QImage.Format.Format_ARGB32_Premultiplied), QRectF(
-        *rect
-    )
+    return raster.convertToFormat(QImage.Format.Format_ARGB32_Premultiplied), QRectF(*rect)
 
 
 def place(art, x=0, y=0, s=1, a=0):
@@ -81,12 +79,7 @@ BELL = """<path fill="url(#gold)" d="M-5 2Q-3.8 0-4-2C-4-7 4-7 4-2Q4 0 5 2Q7 5 0
 <path stroke="#fffdd7" stroke-width="1.2" d="M-2-3L-2-1"/>"""
 HOLLY = """<path fill="url(#green)" d="M1 0Q5-6 6-5L7-9L10-8L15-10L14-5L16-4L12-2L13 1L6 1Z"/>
 <path fill="none" stroke="#c5e8a9" stroke-width=".72" d="M4-1L12-6"/>"""
-HOLLY = (
-    twin(HOLLY)
-    + bead(-3, 1, 3.1, "red")
-    + bead(3, 1, 3, "red")
-    + bead(0, -3, 3.25, "red")
-)
+HOLLY = twin(HOLLY) + bead(-3, 1, 3.1, "red") + bead(3, 1, 3, "red") + bead(0, -3, 3.25, "red")
 SNOW = "".join(
     f'<path d="M0 0V-9M-2-7L0-5L2-7" transform="rotate({i * 60})" stroke="#fff9ed" stroke-width="1.35" fill="none"/>'
     for i in range(6)
@@ -126,14 +119,8 @@ def christmas():
     <path d="M-34-1Q-25-10-14-9M-9-9Q4-12 20-6" stroke="#fff" stroke-width="3.6" fill="none"/>
     <path fill="url(#cream)" d="M28-11Q28-18 34-18Q38-23 43-18Q50-18 48-12Q54-7 48-3Q47 4 41 2Q35 6 32 0Q26 0 27-6Q24-8 28-11Z"/>
     <path d="M32-11Q36-17 42-15" stroke="#fff" stroke-width="3" fill="none"/>"""
-    back = place(hat, -6, 4, 1, -11)
-    hat = place(
-        hat + place(SNOW, -8, -25, 0.87) + place(HOLLY, -26, 0, 0.68, -21),
-        -6,
-        4,
-        1,
-        -11,
-    )
+    hat = place(hat, -6, 4, 1, -11)
+    badge = place(place(SNOW, -8, -25, 0.87) + place(HOLLY, -26, 0, 0.68, -21), -6, 4, 1, -11)
     pin = (
         place(knot("red"), 3, 3, 1, 15)
         + place(tassel("green"), -1, 5, 0.9)
@@ -143,17 +130,14 @@ def christmas():
     cape = twin("""<path fill="url(#cream)" d="M-12-7Q-17-9-18-4Q-23-6-23 0Q-29 2-25 7Q-24 11-18 9Q-14 13-10 9Q-6 10-2 5L0 0Q-8-1-12-7Z"/>
     <path d="M-23 4Q-22 0-17-1" stroke="#fff" stroke-width="2" fill="none"/>""")
     return dict(
-        hat=(hat, (-55, -45, 111, 79), 39),
-        back=(back, (-55, -45, 111, 79)),
+        hat=(hat, (-55, -45, 111, 79)),
+        badge=(badge, (-55, -45, 75, 74)),
         pin=(pin, (-20, -18, 42, 48)),
         collar=(
             cape + place(knot("green"), 0, 2, 0.79) + place(BELL, 0, 6, 0.78),
             (-30, -11, 60, 31),
         ),
-        sash=(
-            place(knot("red"), 0, 0, 1.09) + place(SNOW, 0, 0, 0.77),
-            (-18, -13, 37, 34),
-        ),
+        sash=(place(knot("red"), 0, 0, 1.09) + place(SNOW, 0, 0, 0.77), (-18, -13, 37, 34)),
     )
 
 
@@ -170,7 +154,6 @@ def spring():
     )
     comb = place(comb, 0, 0, 1, -12) + place(flower("gold"), 12, 2, 0.49)
     blossom = place(flower("silk"), 0, 0, 0.82, -12)
-    hat = place(comb, -36, 4) + place(blossom, 24, 3)
     pin = (
         place(tassel(), 5, 5, 1.15, -7)
         + place(tassel("gold"), -1, 7, 0.85, 3)
@@ -191,7 +174,6 @@ def spring():
         + place(flower("gold"), 0, 0, 0.38)
     )
     return dict(
-        hat=(hat, (-61, -24, 104, 65), 25),
         pin=(pin, (-19, -17, 42, 53)),
         comb=(comb, (-25, -28, 51, 65)),
         blossom=(blossom, (-15, -15, 30, 30)),
@@ -233,9 +215,8 @@ def moon():
         + bead(24, 13, 1.5)
         + bead(29, 8, 1.5)
     )
-    hat = (
-        chain
-        + place(CRESCENT, 0, 7, 0.78, -42)
+    badge = (
+        place(CRESCENT, 0, 7, 0.78, -42)
         + bead(0, 7, 2.8, "sea")
         + place(flower("gold"), -32, 4, 0.7)
         + place(flower("gold"), 33, 3, 0.51)
@@ -246,10 +227,9 @@ def moon():
         + place(RABBIT, 0, 0, 0.91, 15)
         + place(flower("gold"), -8, 6, 0.51)
     )
-    collar = (
-        twin("""<path d="M0-1L8-8Q18-6 22 4Q10 5 8 12L0 5Z" fill="url(#sea)"/>
-    <path d="M0 2L9-6M0 5Q8-2 19 0" fill="none" stroke="#fff3b5" stroke-width="1.2"/>""")
-        + bead(0, 4, 3.6)
+    collar = twin("""<path d="M0-1L8-8Q18-6 22 4Q10 5 8 12L0 5Z" fill="url(#sea)"/>
+    <path d="M0 2L9-6M0 5Q8-2 19 0" fill="none" stroke="#fff3b5" stroke-width="1.2"/>""") + bead(
+        0, 4, 3.6
     )
     sash = (
         place(tassel("sea"), 0, 4, 0.95)
@@ -258,8 +238,8 @@ def moon():
         + place(STAR, 1, -2, 0.51)
     )
     return dict(
-        hat=(hat, (-47, -9, 94, 36), 18),
-        back=(chain, (-47, -9, 94, 36)),
+        hat=(chain, (-47, -9, 94, 36)),
+        badge=(badge, (-47, -9, 94, 36)),
         pin=(pin, (-21, -25, 44, 64)),
         collar=(collar, (-25, -12, 50, 28)),
         sash=(sash, (-19, -12, 38, 40)),
@@ -282,10 +262,9 @@ def halloween():
     <path d="M7-35Q1-37-3-32M-17-19Q-3-23 11-19" stroke="#4b2a67" fill="none"/>
     <path d="M-53 1Q-13 8 11 3Q34 0 43 0L47 6Q20 12-7 11Q-41 10-53 1Z" fill="url(#indigo)"/>
     <path d="M-44 4Q-8 16 41 5" stroke="#ec9739" stroke-width="1.2" fill="none"/>"""
-    back = place(hat, -5, 4, 0.97, -11)
-    hat = place(
-        hat
-        + place(STAR, -10, -26, 0.59)
+    hat = place(hat, -5, 4, 0.97, -11)
+    badge = place(
+        place(STAR, -10, -26, 0.59)
         + place(STAR, 0, -18, 0.34)
         + place(knot("red"), -20, -7, 0.91, -11)
         + place(PUMPKIN, -20, -6, 0.68),
@@ -302,8 +281,8 @@ def halloween():
     collar = place(BAT, 0, -1, 1.49) + place(bead(0, 0, 4.5, "amber"), 0, 2)
     sash = place(knot("dark"), 0, 1, 1.2) + place(PUMPKIN, 0, 1, 0.72)
     return dict(
-        hat=(hat, (-65, -51, 120, 86), 44),
-        back=(back, (-65, -51, 120, 86)),
+        hat=(hat, (-65, -51, 120, 86)),
+        badge=(badge, (-50, -40, 65, 72)),
         pin=(pin, (-21, -19, 47, 47)),
         collar=(collar, (-26, -15, 52, 30)),
         sash=(sash, (-18, -12, 36, 32)),
@@ -328,8 +307,8 @@ def labor():
     <path d="M-31-2Q-5-7 31-2L39 4Q33 12 6 10L-31 6L-40 3Z" fill="url(#amber)"/>
     <path d="M-36 3Q0-2 36 3" stroke="#fff3a5" stroke-width="1.7" fill="none"/>
     <path d="M-22-17Q-19-22-14-23" stroke="#fff3a5" stroke-width="2.8" fill="none"/>"""
-    back = place(hat, 1, 4, 1, -3)
-    hat = place(hat + place(GEAR, 0, -8, 0.68), 1, 4, 1, -3)
+    hat = place(hat, 1, 4, 1, -3)
+    badge = place(place(GEAR, 0, -8, 0.68), 1, 4, 1, -3)
     pin = (
         place(knot("denim"), 0, 1, 1.1, 16)
         + place(GEAR, 0, 0, 0.88, 12)
@@ -348,8 +327,8 @@ def labor():
         -9, -2, 1.28
     )
     return dict(
-        hat=(hat, (-45, -35, 92, 57), 33),
-        back=(back, (-45, -35, 92, 57)),
+        hat=(hat, (-45, -35, 92, 57)),
+        badge=(badge, (-12, -18, 25, 30)),
         pin=(pin, (-19, -18, 40, 43)),
         collar=(collar, (-24, -12, 48, 28)),
         sash=(sash, (-16, -13, 32, 31)),
@@ -364,7 +343,7 @@ def national():
         + bead(18, -3, 2)
         + bead(29, -2, 2.5)
     )
-    hat = arc + place(STAR, 0, -1, 1.35) + bead(0, 1, 2, "red")
+    badge = place(STAR, 0, -1, 1.35) + bead(0, 1, 2, "red")
     feather = """<path d="M0 1Q2-10 11-14Q10-10 7-8L12-9Q7-2 0 1Z" fill="url(#gold)"/>
     <path d="M1 0L9-12" fill="none" stroke="#fff5c4" stroke-width=".69"/>"""
     pin = (
@@ -374,16 +353,15 @@ def national():
         + place(flower("scarlet"), 0, 0, 1.01)
         + place(STAR, 0, 0, 0.74)
     )
-    collar = (
-        twin("""<path d="M0 2L8-8Q19-6 24 6L13 11L2 9Z" fill="url(#scarlet)"/>
+    collar = twin("""<path d="M0 2L8-8Q19-6 24 6L13 11L2 9Z" fill="url(#scarlet)"/>
     <path d="M8-7L3 6L15 8L22 4" fill="none" stroke="#ffda76" stroke-width="1.6"/>
-    <path d="M2 3L13 5L18 2" fill="none" stroke="#fff5ba" stroke-width=".84"/>""")
-        + place(STAR, 0, 3, 0.8)
+    <path d="M2 3L13 5L18 2" fill="none" stroke="#fff5ba" stroke-width=".84"/>""") + place(
+        STAR, 0, 3, 0.8
     )
     sash = place(knot("scarlet"), 0, 0, 1.32) + place(STAR, 0, 0, 0.96)
     return dict(
-        hat=(hat, (-35, -17, 70, 34), 18),
-        back=(arc, (-35, -17, 70, 34)),
+        hat=(arc, (-35, -17, 70, 34)),
+        badge=(badge, (-20, -17, 40, 34)),
         pin=(pin, (-19, -28, 46, 57)),
         collar=(collar, (-28, -12, 56, 28)),
         sash=(sash, (-19, -12, 38, 33)),

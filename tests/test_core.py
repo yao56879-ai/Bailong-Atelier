@@ -103,6 +103,27 @@ class Behavior(unittest.TestCase):
         counts = json.loads((ROOT / "pipeline/frames.json").read_text("ascii"))
         self.assertEqual((len(counts), sum(counts.values())), (35, 4426))
 
+    def test_fittings_match_clips_and_hold_references(self):
+        counts = json.loads((ROOT / "pipeline/frames.json").read_text("ascii"))
+        controls = json.loads((ROOT / "models/fittings.json").read_text("ascii"))
+        self.assertEqual({name: len(poses) for name, poses in controls.items()}, counts)
+        held = 0
+        for name, rows in controls.items():
+            for i, pose in enumerate(rows):
+                if isinstance(pose, int):
+                    self.assertTrue(0 <= pose < i, (name, i))
+                    self.assertIsInstance(rows[pose], list)
+                    held += 1
+                else:
+                    self.assertEqual(len(pose), 19, (name, i))
+                    for opacity in (pose[6], pose[10], pose[13]):
+                        self.assertTrue(0 <= opacity <= 1, (name, i))
+                    if pose[-1]:
+                        self.assertEqual(name, "move02")
+                        self.assertTrue(all(len(point) == 2 for point in pose[-1]))
+        self.assertEqual(held, 282)
+        self.assertEqual(controls["move03right"][92], 91)
+
 
 if __name__ == "__main__":
     unittest.main()

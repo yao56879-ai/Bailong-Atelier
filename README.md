@@ -1,34 +1,42 @@
 # 白龙娘衣橱 · Bailong Atelier
 
-**简体中文** · [English](README.en.md) · [图解安装与升级](docs/quickstart.zh-CN.md) · [下载 Windows 安装器 v1.0.1](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.1/BailongAtelier-Setup.exe) · [版本与校验文件](https://github.com/yao56879-ai/Bailong-Atelier/releases/tag/v1.0.1)
+**简体中文** · [English](README.en.md) · [图解安装与升级](docs/quickstart.zh-CN.md) · [v1.0.2 发布页](https://github.com/yao56879-ai/Bailong-Atelier/releases/tag/v1.0.2)
 
-给 [jingh12312-rgb](https://github.com/jingh12312-rgb) 的 [GPT 白龙娘动态桌宠](https://github.com/jingh12312-rgb/bailong-desktop-pet) 加一间衣橱。保留白色原装，另有圣诞、春节、中秋、万圣节、劳动节、国庆六套衣服。可以手动试穿，也可以让她到节日自己换上。
+给 [jingh12312-rgb](https://github.com/jingh12312-rgb) 的[白龙桌宠](https://github.com/jingh12312-rgb/bailong-desktop-pet)换上节日装。保留白色原装，另有圣诞、春节、中秋、万圣节、劳动节和国庆六套衣服。平时可以手动试穿，也可以开启节日自动换装。
 
-![六套衣服的头饰预览，从左至右是春节花簪、劳动节安全帽、中秋月冠、国庆星冠、万圣节巫师帽和圣诞帽](docs/accessories.zh.png)
+**[下载 Windows 安装器 v1.0.2](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Setup.exe)**　·　**[下载 28 秒修复前后对比视频](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Before-After.mp4)**（MP4，约 15 MB）
 
-安装时会在本机清理动画边缘的杂点，逐帧定位衣料、袖口和头饰，保留衣褶和前景遮挡。之后启动时按需读取缓存。长回复先显示重点，详细内容仍可以回看。
+第一次安装需要 **1 个 EXE 和 2 个原版 ZIP**。[点这里下载三个文件](#下载三个安装文件)，放在同一个文件夹，只双击 EXE。已装过增强版的用户可以[直接看升级步骤](#从旧版升级)。
 
-本项目开源的是增强工具。**原作者的程序、源码和角色动画请从[原作者发布页](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1)获取**。下面两个原版下载链接都直达作者的 GitHub。感谢原作者！
+![春节花梳、劳动节安全帽、中秋月冠、国庆星冠、万圣节巫师帽和圣诞帽](docs/accessories.zh.png)
 
-## v1.0.1 修好了什么
+## v1.0.2 修好了什么
 
-- **倒飞转身**　春节花梳和小花分别跟随两只龙角，转到背面时换边。其余五套节日装会随朝向遮住正面的装饰。重复画面中的头饰保持静止。
-- **聊天收发**　重启后可以接着桌宠会话聊。查看同步记录不会把下一句话发给正在工作的 Codex。后台通知会避开正在显示的聊天回复。
-- **找回消息**　发送失败时，空输入框会填回原文，已写的新草稿会保留。打开最后一条消息发送失败的记录，在输入框为空时点 **找回原文** 可以再编辑，不会自动重发。气泡已收起时，点小对话框的 **查看回复** 看全文。
+- **起飞和歪头**　帽檐跟随两只龙角的倾斜角度。停顿时，帽子和发夹也跟着停下。飞到最高点时，较高的帽子和角色一起调整位置，保留帽型。
+- **转身和倒飞**　耳边的发夹跟着发结移动。春节花梳和小花分别固定在两侧龙角上，侧身时远侧的装饰逐渐被遮住。
+- **衣袖和前景**　跑步、交叉手臂时，衣袖遮住身后的领结和腰饰。抱尾巴时露出白色尾尖，比心时保留手指间的光。
 
-### 从 1.0.0 升级
+[对比视频](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Before-After.mp4)左边是修复前，右边是修复后。先看开头的安全帽，再看 00:14 的尾巴和 00:24 的跑步。[图解教程](docs/quickstart.zh-CN.md#验证换装效果)列出了回放动作的按钮。
 
-先等手头任务结束，右键桌宠选 **控制面板 → 设置 → 退出桌宠**。把[新版安装器](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.1/BailongAtelier-Setup.exe)和原来的两个 v0.5.1 ZIP 放在一起。已有 ZIP 可以直接用。运行新安装器，保留原来选的存放位置。新旧版本分别放在 `1.0.1` 和 `1.0.0` 目录，设置和历史共用。相邻的旧版运行包和动作缓存通过校验后会复用。
+这次按 35 段动画、4,426 帧检查了白色原装和六套节日装。原画接近静止的 282 对相邻帧中，头顶定位点的最大偏移从 5.29 逻辑像素降至 0。这个指标只衡量停顿时的晃动。[检查方法](docs/build.md)
 
-以后请双击新快捷方式 **白龙娘增强版 1.0.1**。旧快捷方式仍指向旧版。自定义目录、找回旧消息和退回旧版的步骤见[图解教程](docs/quickstart.zh-CN.md)。
+## 从旧版升级
 
-## 第一次安装，下载三个文件
+1. 使用增强版 1.0.1 或 1.0.0 时，等任务结束，右键桌宠选 **控制面板 → 设置 → 退出桌宠**。
+2. 把[新版安装器](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Setup.exe)和之前的两个 v0.5.1 ZIP 放在一起。双击新版 EXE，沿用上次的安装位置。新目录以 `BailongAtelier\1.0.2` 结尾。
+3. 安装完成后，双击 **白龙娘增强版 1.0.2**。原快捷方式仍会启动旧版。增强版之间共用设置和聊天历史，原作者的桌宠独立保留。
+
+安装器会复用校验通过的运行包和动画缓存，重新处理受影响的六段衣料。自定义路径、暂停和回退见[图解教程](docs/quickstart.zh-CN.md)。
+
+## 下载三个安装文件
+
+本项目开源的是增强工具。原版程序、源码和动画由[原作者发布](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1)，安装器会在你的电脑上导入。感谢原作者！
 
 准备一台 Windows 10 或 11 的 x64 电脑，建议留出 2 GB 空间。普通用户不需要装 Python、Git 或显卡工具。
 
 | 点文件名下载 | 来自哪里 | 用途 |
 | --- | --- | --- |
-| [BailongAtelier-Setup.exe](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.1/BailongAtelier-Setup.exe) | 本项目 | 约 11 MB，双击这个文件 |
+| [BailongAtelier-Setup.exe](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Setup.exe) | 本项目 | 约 11 MB，双击这个文件 |
 | [bailong-desktop-pet-v0.5.1-windows-x64-webm.zip](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/download/v0.5.1/bailong-desktop-pet-v0.5.1-windows-x64-webm.zip) | 原作者 | 约 237 MB，提供角色和动作 |
 | [bailong-desktop-pet-v0.5.1-source.zip](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/download/v0.5.1/bailong-desktop-pet-v0.5.1-source.zip) | 原作者 | 约 114 KB，提供匹配的原版源码 |
 
@@ -37,8 +45,8 @@
 1. 新建一个文件夹，把上面三个文件放在一起。等浏览器全部下载完成。
 2. 双击 **BailongAtelier-Setup.exe**。安装器会找同一文件夹里的两个 ZIP。看到“选择 ZIP”时点它，选上表对应的文件。
 3. 确认两行文件名，保留“创建桌面快捷方式”，点 **开始安装**。安装器会核验文件，首次联网下载约 157 MB 的运行库，然后在本机处理 35 段动作、4,426 帧。**首次安装可能需要半小时或更久**。写入动作缓存时，进度条可能有几分钟不动。可以最小化窗口，等待完成。
-4. 看到“衣橱准备好啦”，点 **启动白龙娘**。第一次会打开控制面板。选“劳动节”，点 **穿上这套**，再右键桌宠选“比心”，就能看到衣服跟着动作变化。
-5. 以后双击桌面上的 **白龙娘增强版 1.0.1** 即可。也可以在安装目录双击 `BailongAtelier.exe`。不用再运行安装器或原版 EXE。
+4. 看到“衣橱准备好啦”，点 **启动白龙娘**。第一次会打开控制面板。在 **衣橱** 选 **劳动节 → 穿上这套**，然后在 **动作 → 移动** 点 **向右飞**，看帽檐和耳边齿轮。
+5. 以后双击桌面上的 **白龙娘增强版 1.0.2** 即可。也可以在安装目录双击 `BailongAtelier.exe`。不用再运行安装器或原版 EXE。
 
 ![安装器找到两个 ZIP 后的界面，安装目录仅为示例](docs/setup.zh.png)
 
@@ -75,13 +83,13 @@
 
 ## 遇到问题
 
-- **没有找到安装器**　打开[本项目发布页](https://github.com/yao56879-ai/Bailong-Atelier/releases/tag/v1.0.1)，在 Assets 里点 `BailongAtelier-Setup.exe`。仓库的源码压缩包里不含成品 EXE。
+- **没有找到安装器**　打开[本项目发布页](https://github.com/yao56879-ai/Bailong-Atelier/releases/tag/v1.0.2)，在 Assets 里点 `BailongAtelier-Setup.exe`。仓库的源码压缩包里不含成品 EXE。
 - **提示文件不匹配**　从上表重新下载原版 v0.5.1 的两个指定文件。不要给其他版本改名。安装器会比对完整的 SHA-256。
 - **运行库下载失败**　检查网络后重试，或按[离线准备教程](docs/offline.md)把依赖放到安装器旁的 `deps` 文件夹。
-- **Windows 提醒发布者未知**　这个社区版本没有代码签名。先核对仓库地址和[校验文件](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.1/SHA256SUMS.txt)。打开 PowerShell，在下载目录运行 `Get-FileHash .\BailongAtelier-Setup.exe -Algorithm SHA256`。不一致就停止，保留系统安全防护。
+- **Windows 提醒发布者未知**　这个社区版本没有代码签名。先核对仓库地址和[校验文件](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/SHA256SUMS.txt)。打开 PowerShell，在下载目录运行 `Get-FileHash .\BailongAtelier-Setup.exe -Algorithm SHA256`。请与校验文件中 `BailongAtelier-Setup.exe` 那一行比较。不一致就停止，保留系统安全防护。
 - **龙娘看不见**　先退出全屏应用。双击增强版快捷方式，或右键托盘图标进入控制面板，点“显示桌宠”。
 - **发出后没看到回复**　先点小对话框上的 **查看进展**、**查看回复** 或 **查看详情**。若显示失败，先到历史里确认任务是否已经执行，再手动决定是否重发。检查 Codex 本身是否能运行和登录。若放在自定义位置，可将用户环境变量 `BAILONG_CODEX` 指向 `codex.exe` 后重启桌宠。额度未提供时面板显示空值，缓存会明确标注。
-- **找不到启动文件**　默认安装位置为 `%LOCALAPPDATA%\BailongAtelier\1.0.1`。把它粘贴到文件资源管理器地址栏，双击 `BailongAtelier.exe`。
+- **找不到启动文件**　默认安装位置为 `%LOCALAPPDATA%\BailongAtelier\1.0.2`。把它粘贴到文件资源管理器地址栏，双击 `BailongAtelier.exe`。
 
 ## 隐私与开源范围
 

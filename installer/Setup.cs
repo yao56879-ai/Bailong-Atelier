@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Bailong Atelier Setup")]
 [assembly: AssemblyDescription("Local enhancement installer for Bailong Desktop Pet v0.5.1")]
-[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyVersion("1.0.2.0")]
 namespace BailongAtelier {
     public class SetupWindow : Form {
         const string Official = "https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1";
@@ -161,7 +161,7 @@ namespace BailongAtelier {
             status.Text = done ? T("安装完成，右键桌宠可以打开控制面板。", "Installed. Right-click the pet for its controls.") :
                 busy ? T(statusZh,statusEn) : paused ? T("已暂停，完成的动作会保留。","Paused. Completed clips are saved.") : initial;
             hint.Text = done ? T("请先退出旧版，再启动新版。对话与额度需要登录 Codex。", "Exit the older version before launching. For chat and quota,\nsign in to Codex.") :
-                busy ? T("首次处理可能需要十几分钟，可以最小化窗口。\n完成后再次启动无需重新制作。", "You can minimize this window. The first run takes several\nminutes. Future launches reuse the results.") :
+                busy ? T("首次制作可能超过半小时，可以最小化窗口。\n暂停后，已完成的动作会保留。", "First setup can take over 30 minutes. You can minimize\nthis window or pause. Completed clips are saved.") :
                 T("首次安装会下载约 157 MB 运行库，并在本机生成动作。\n建议预留 2 GB 空间。无需安装 Python。", "Setup downloads 157 MB of libraries and fits outfits locally.\nAllow 2 GB of free space. No Python installation needed.");
             filled.Width = D(596) * (done ? 100 : progress) / 100;
         }

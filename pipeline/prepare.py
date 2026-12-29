@@ -13,6 +13,7 @@ import cv2
 import numpy as np
 
 from edges import cleanup, encode
+from foreground import refine, spans
 from inference import networks, predict
 from sleeves import adjusted
 from tailoring import materials, smooth, styles
@@ -47,38 +48,78 @@ def write_layers(frames, target, name, detections):
         dest.writestr("anchors", json.dumps(anchors, separators=(",", ":")))
 
 
-def cached(root, name, count):
+def write_motion(source, target, counts):
+    """Index the editable attachment tracks by clip. A number repeats a held pose."""
+    profile = json.loads(source.read_text("ascii"))
+    with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, count in counts.items():
+            rows = profile[name]
+            if len(rows) != count:
+                raise ValueError(f"Incorrect number of fittings for {name}")
+            for i, row in enumerate(rows):
+                if isinstance(row, int):
+                    if not 0 <= row < i:
+                        raise ValueError(f"Invalid hold in {name} at {i}")
+                    rows[i] = rows[row]
+                else:
+                    row.insert(17, i)
+            archive.writestr(name, json.dumps(rows, separators=(",", ":")))
+    return profile
+
+
+def cached(root, name, count, *, legacy=False):
     frames = root / "app/silk" / (name + ".zip")
     fields = root / "app/atelier" / (name + ".loom")
     receipt = fields.with_suffix(".ready")
     try:
-        if receipt.read_text("ascii").split() == [str(count), sha(frames), sha(fields)]:
+        expected = [str(count), sha(frames), sha(fields)]
+        if name in spans and not legacy:
+            expected.append("foreground-v2")
+        if receipt.read_text("ascii").split() == expected:
             return frames, fields, receipt
     except (OSError, UnicodeError):
         pass
     return None
 
 
-def build(root, clip, nets, count, offset, total):
+def previous_cache(root, name, count):
+    for version in ("1.0.1", "1.0.0"):
+        previous = root.parent / version
+        if previous != root and all(
+            (previous / marker).is_file()
+            and (previous / marker).read_bytes() == version.encode("ascii")
+            for marker in ("atelier.version", "installed.version")
+        ):
+            old = cached(previous, name, count, legacy=True)
+            if old:
+                return old
+
+
+def build(root, clip, nets, count, offset, total, poses):
     name = clip.stem
     frames = root / "app/silk" / (name + ".zip")
     fields = root / "app/atelier" / (name + ".loom")
     receipt = fields.with_suffix(".ready")
     if cached(root, name, count):
         return
-    # The frame and cloth format is unchanged since 1.0.0. Copy just these
-    # locally generated files. Never run code from the previous installation.
-    previous = root.parent / "1.0.0"
-    if previous != root and all(
-        (previous / marker).is_file() and (previous / marker).read_bytes() == b"1.0.0"
-        for marker in ("atelier.version", "installed.version")
-    ):
-        old = cached(previous, name, count)
-        if old:
-            for src, dest in zip(old, (frames, fields, receipt)):
-                shutil.copyfile(src, dest)
-            if cached(root, name, count):
-                return
+    # Reuse data only. Do not copy the old receipt or run any code from it.
+    old = previous_cache(root, name, count)
+    if old:
+        shutil.copyfile(old[0], frames)
+        shutil.copyfile(old[1], fields)
+        if old[2].read_text("ascii").split() != [str(count), sha(frames), sha(fields)]:
+            old = None
+    if not old:
+        generate(root, clip, nets, count, offset, total, frames, fields)
+    stamp = ""
+    if name in spans:
+        refine(name, frames, fields, poses)
+        stamp = " foreground-v2"
+    receipt.write_text(f"{count} {sha(frames)} {sha(fields)}{stamp}", encoding="ascii")
+
+
+def generate(root, clip, nets, count, offset, total, frames, fields):
+    name = clip.stem
     detections = []
     with zipfile.ZipFile(frames, "w") as archive:
         for i, raw in enumerate(rgba_frames(clip, 720)):
@@ -95,7 +136,6 @@ def build(root, clip, nets, count, offset, total):
     if len(detections) != count:
         raise ValueError(f"Incomplete video {name} ({len(detections)}/{count})")
     write_layers(frames, fields, name, detections)
-    receipt.write_text(f"{count} {sha(frames)} {sha(fields)}", encoding="ascii")
 
 
 def prepare(root):
@@ -107,11 +147,17 @@ def prepare(root):
     counts = json.loads((pipeline / "frames.json").read_text("ascii"))
     for sub in ("silk", "atelier"):
         (root / "app" / sub).mkdir(exist_ok=True)
+    profile = write_motion(
+        pipeline.parent / "models/fittings.json", root / "app/costume.motion", counts
+    )
     offset = 0
     total = sum(counts.values())
     for name, count in counts.items():
+        flag = root / "atelier/pause.txt"
+        if flag.is_file() and flag.stat().st_size:
+            raise SystemExit(75)
         start = time.monotonic()
-        build(root, folder / (name + ".webm"), nets, count, offset, total)
+        build(root, folder / (name + ".webm"), nets, count, offset, total, profile[name])
         offset += count
         print("CLIP", offset, total, name, round(time.monotonic() - start, 1), flush=True)
 

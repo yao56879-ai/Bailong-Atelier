@@ -10,7 +10,7 @@ import unittest
 def main():
     root = Path(sys.argv[1]).resolve()
     if not (root / "app/head_pose.py").is_file():
-        raise SystemExit("Pass the installed Bailong Atelier 1.0.1 directory.")
+        raise SystemExit("Pass the installed Bailong Atelier 1.0.2 directory.")
     sys.path.insert(0, str(root / "app"))
     os.environ["QT_QPA_PLATFORM"] = "offscreen"
     with tempfile.TemporaryDirectory() as tmp, os.add_dll_directory(str(root / "runtime/PySide6")):

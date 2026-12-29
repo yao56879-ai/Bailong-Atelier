@@ -15,7 +15,7 @@ EXTENSIONS = (
     "bubble_ui clip_store costumes head_pose loading_ui ornaments quota_strip "
     "reply_preview seasons ui_parts version wardrobe_ui"
 ).split()
-PIPELINE = "bespoke edges inference install prepare sleeves tailoring tracks check_install".split()
+PIPELINE = "bespoke edges foreground inference install prepare sleeves tailoring tracks check_install".split()
 MODEL_NAMES = ["anchors", "lining", "sleeve"]
 
 
@@ -47,6 +47,7 @@ def content():
         "installer/upstream.lock",
         "installer/runtime.lock",
         "pipeline/frames.json",
+        "models/fittings.json",
         *("enhancements/" + x + ".py" for x in EXTENSIONS),
         *("pipeline/" + x + ".py" for x in PIPELINE),
         *("models/" + x + ".onnx" for x in MODEL_NAMES),

@@ -1,36 +1,42 @@
 # Bailong Atelier · 白龙娘衣橱
 
-[简体中文](README.md) · **English** · [Illustrated setup and upgrade](docs/quickstart.en.md) · [Download Windows Setup v1.0.1](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.1/BailongAtelier-Setup.exe) · [Release and checksum](https://github.com/yao56879-ai/Bailong-Atelier/releases/tag/v1.0.1)
+[简体中文](README.md) · **English** · [Illustrated setup and upgrade](docs/quickstart.en.md) · [v1.0.2 release](https://github.com/yao56879-ai/Bailong-Atelier/releases/tag/v1.0.2)
 
-A wardrobe for [Bailong Desktop Pet](https://github.com/jingh12312-rgb/bailong-desktop-pet) by [jingh12312-rgb](https://github.com/jingh12312-rgb). Keep her original white outfit or try Christmas, Lunar New Year, Mid-Autumn Festival, Halloween, Labor Day and Chinese National Day outfits. Pick one yourself or let the local calendar change it for the holidays.
+A holiday wardrobe for [Bailong Desktop Pet](https://github.com/jingh12312-rgb/bailong-desktop-pet) by [jingh12312-rgb](https://github.com/jingh12312-rgb). Keep the original white outfit or choose one of six looks for Christmas, Lunar New Year, Mid-Autumn Festival, Halloween, Labor Day and Chinese National Day. Pick an outfit yourself or switch automatically on holidays.
 
-![The six headpieces, from plum blossoms and a hard hat to a crescent, star crown, witch hat and Santa hat](docs/accessories.en.png)
+**[Download Windows Setup v1.0.2](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Setup.exe)** · **[Download the 28-second before-and-after video](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Before-After.mp4)** (MP4, 15 MB)
 
-Setup cleans up stray pixels along animation edges and tracks fabric, cuffs and headpieces frame by frame. This keeps folds and foreground objects visible. Later launches read frames on demand. Long replies show a short preview, with the full text a click away.
+First install? [Download one EXE and two original ZIPs](#first-install-in-five-steps) into the same folder. Run the EXE and leave both ZIPs compressed. Already using Atelier? [Skip to the upgrade steps](#upgrade-an-existing-installation).
 
-This repository publishes the open-source enhancement. **Get the original app, source and animations from the [author’s release page](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1)**. Both original links below go directly to the author’s GitHub. Thank you to the original creator!
+![Six headpieces, from plum blossoms and a hard hat to a crescent, a star crown, a witch hat and a Santa hat](docs/accessories.en.png)
 
-The installer is available in English and Simplified Chinese. The pet's own controls and chat interface are in Chinese. This guide includes the exact labels to click.
+## What changed in v1.0.2
 
-## What changed in v1.0.1
+- **Takeoff and head tilts.** The brim follows the angle of the horns. The hat and clip stay still when the drawing pauses. At the top of a flight, the pet and tall hats move together to leave room for the tip.
+- **Turns and backward flight.** The hair clip follows the knot beside the ear. The Lunar New Year comb and flower follow separate horns. The far ornament slips out of sight as the head turns.
+- **Sleeves and foreground details.** Moving sleeves cover the bow and belt when the pet runs or folds her arms. The white tail tip and the glow between her fingers stay visible.
 
-- **Headpieces follow the turn.** The two Lunar New Year flowers now follow separate horns and change sides in rear view. The other five holiday outfits hide their front decorations as the pet turns away. Held animation frames keep the same headpiece position.
-- **Pet chats stay separate from synced tasks.** Reopening the pet resumes a local chat. Viewing a synced Codex task no longer sends your next message to that task. Direct replies take priority over background notifications.
-- **You can recover a failed message.** The message returns to an empty editor, leaving any new draft intact. If the last send failed, open that conversation with an empty editor and click **找回原文** (Restore message) to edit it before sending. **查看回复** (View reply) opens the full answer after the bubble closes.
+In the [slow-motion comparison](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Before-After.mp4), the **left** side shows the old behavior and the **right** side shows the fix. Watch the hard hat at the start, the tail at 00:14 and the running sleeve at 00:24. The [illustrated guide](docs/quickstart.en.md#check-the-new-outfits) includes an English viewing guide and the exact Chinese buttons to replay these actions.
 
-### Upgrade from 1.0.0
+We checked the white outfit and all six holiday outfits across 4,426 frames in 35 clips. Across 282 nearly still frame pairs, the largest shift of the crown attachment dropped from 5.29 logical pixels to zero. This measures drift during holds. [Test details](docs/build.md)
 
-Let any task finish. Right-click the pet and choose **控制面板 → 设置 → 退出桌宠** (Control panel → Settings → Quit). Put the [new installer](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.1/BailongAtelier-Setup.exe) next to the same two v0.5.1 ZIPs. Run it using your previous installation location. The installer keeps `1.0.0` and `1.0.1` in separate folders. Both Atelier versions share preferences and chat history. Setup can reuse matching runtime packages and verified animation caches from the adjacent release.
+## Upgrade an existing installation
 
-Use the new **Bailong Atelier 1.0.1** desktop shortcut. The old shortcut still opens the previous version. See the [illustrated guide](docs/quickstart.en.md) for custom locations, message recovery and rollback.
+1. If you use Atelier 1.0.1 or 1.0.0, let any task finish, then right-click the pet and choose **控制面板 → 设置 → 退出桌宠** (Control panel → Settings → Quit).
+2. Put [the new installer](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Setup.exe) beside the same two original v0.5.1 ZIPs. Double-click the new EXE and keep the same installation location. The new folder ends in `BailongAtelier\1.0.2`.
+3. Start **Bailong Atelier 1.0.2**. Your old shortcut still opens the earlier version. Atelier versions share preferences and chat history. The original author's app stays separate.
+
+Setup reuses verified libraries and animation caches and updates the six affected clothing tracks. See the [illustrated guide](docs/quickstart.en.md) for custom folders, pausing and rollback.
 
 ## First install in five steps
+
+This repository contains the open-source enhancement. Setup imports the original program, source and animations from [the author's release](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1) on your PC. Setup supports English and Simplified Chinese. The pet's controls and chat UI are in Chinese.
 
 Use a Windows 10 or 11 x64 PC with about 2 GB of free space. You do not need to install Python, Git or GPU tools.
 
 | Click to download | Publisher | What it does |
 | --- | --- | --- |
-| [BailongAtelier-Setup.exe](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.1/BailongAtelier-Setup.exe) | This project | About 11 MB. This is the file you run. |
+| [BailongAtelier-Setup.exe](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Setup.exe) | This project | About 11 MB. This is the file you run. |
 | [bailong-desktop-pet-v0.5.1-windows-x64-webm.zip](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/download/v0.5.1/bailong-desktop-pet-v0.5.1-windows-x64-webm.zip) | Original author | About 237 MB, including the character and animations |
 | [bailong-desktop-pet-v0.5.1-source.zip](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/download/v0.5.1/bailong-desktop-pet-v0.5.1-source.zip) | Original author | About 114 KB, containing the matching source |
 
@@ -39,8 +45,8 @@ Use a Windows 10 or 11 x64 PC with about 2 GB of free space. You do not need to 
 1. Create a folder and save all three files in it. Wait for the downloads to finish.
 2. Double-click **BailongAtelier-Setup.exe**. Use the language button in the upper right if needed. Setup finds the two ZIPs beside it. If a file is missing, click **Select ZIP** next to the matching row.
 3. Leave **Create a desktop shortcut** checked and click **Install**. Setup verifies the archives, downloads about 157 MB of runtime libraries, then processes 4,426 frames across 35 animations on your PC. **A first install can take half an hour or longer.** The progress bar may stay still for a few minutes while Setup writes a clip to the cache. You can minimize the window.
-4. When you see “Your wardrobe is ready”, click **Launch pet**. The control panel opens. Pick **劳动节** (Labor Day) and click **穿上这套** (Wear). Right-click the pet and choose **比心** (Make a heart) to see the outfit move.
-5. Next time, double-click the **Bailong Atelier 1.0.1** desktop shortcut or `BailongAtelier.exe` in the installation folder. You only need Setup for installation.
+4. When you see “Your wardrobe is ready”, click **Launch pet**. The control panel opens. Pick **劳动节** (Labor Day) and click **穿上这套** (Wear). Under **动作 → 移动**, click **向右飞** (Fly right) to watch the brim and the gear by the ear.
+5. Next time, double-click the **Bailong Atelier 1.0.2** desktop shortcut or `BailongAtelier.exe` in the installation folder. You only need Setup for installation.
 
 ![Bailong Atelier installer after finding both archives, with an example destination](docs/setup.en.png)
 
@@ -76,13 +82,13 @@ The original chat can perform tasks in a working folder. Start with the default 
 ## Troubleshooting
 
 - **Message sent but no visible reply?** Click **查看进展** (Progress), **查看回复** (View reply) or **查看详情** (Details) in the compact composer. If the request failed, check whether the task ran before deciding to resend.
-- **Can't find Setup?** Open [this release](https://github.com/yao56879-ai/Bailong-Atelier/releases/tag/v1.0.1), expand Assets and choose `BailongAtelier-Setup.exe`. GitHub’s source archives do not contain the finished EXE.
+- **Can't find Setup?** Open [this release](https://github.com/yao56879-ai/Bailong-Atelier/releases/tag/v1.0.2), expand Assets and choose `BailongAtelier-Setup.exe`. GitHub’s source archives do not contain the finished EXE.
 - **Archive mismatch?** Download the two specific v0.5.1 ZIPs in the table again. Renaming another version will fail the SHA-256 check.
 - **A runtime download failed?** Retry after checking your connection, or follow the [offline guide](docs/offline.md) to prepare the `deps` folder beside Setup.
-- **Unknown publisher warning?** This community build is unsigned. Verify the repository and the [published checksum](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.1/SHA256SUMS.txt). Run `Get-FileHash .\BailongAtelier-Setup.exe -Algorithm SHA256` in PowerShell from the download folder. Stop on a mismatch. Keep Windows security protections enabled.
+- **Unknown publisher warning?** This community build is unsigned. Use the `BailongAtelier-Setup.exe` line in the checksum file. Verify the repository and the [published checksum](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/SHA256SUMS.txt). Run `Get-FileHash .\BailongAtelier-Setup.exe -Algorithm SHA256` in PowerShell from the download folder. Stop on a mismatch. Keep Windows security protections enabled.
 - **Can't see the pet?** Leave full-screen mode. Double-click the shortcut, or right-click the tray icon, open the control panel and select **显示桌宠** (Show pet).
 - **Outfits work but chat doesn't?** Check that Codex itself can run and sign in. If needed, set the user environment variable `BAILONG_CODEX` to the full path of `codex.exe` and restart the pet. Unavailable quota stays blank and cached readings are marked.
-- **Lost the shortcut?** Paste `%LOCALAPPDATA%\BailongAtelier\1.0.1` into File Explorer's address bar and run `BailongAtelier.exe` if you used the default location.
+- **Lost the shortcut?** Paste `%LOCALAPPDATA%\BailongAtelier\1.0.2` into File Explorer's address bar and run `BailongAtelier.exe` if you used the default location.
 
 ## Privacy and scope
 
