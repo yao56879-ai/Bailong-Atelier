@@ -33,7 +33,7 @@
 
 ## 原作、隐私与开发
 
-感谢 [jingh12312-rgb](https://github.com/jingh12312-rgb) 的[白龙桌宠](https://github.com/jingh12312-rgb/bailong-desktop-pet)。本仓库独立维护。原作角色动画由你从[原作者发布页](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1)下载，在本机导入。请遵守[素材使用说明](https://github.com/jingh12312-rgb/bailong-desktop-pet/blob/v0.5.1/ASSETS.md)。旧版用户可查看[历史发布](https://github.com/yao56879-ai/Bailong-Atelier/releases)和 [1.0.2 的服装修复对比视频](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Before-After.mp4)。
+感谢 [jingh12312-rgb](https://github.com/jingh12312-rgb) 的[白龙桌宠](https://github.com/jingh12312-rgb/bailong-desktop-pet)。本仓库独立维护。原作角色动画由你从[原作者发布页](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1)下载，在本机导入。请遵守[素材使用说明](https://github.com/jingh12312-rgb/bailong-desktop-pet/blob/main/ASSETS.md)。旧版用户可查看[历史发布](https://github.com/yao56879-ai/Bailong-Atelier/releases)和 [1.0.2 的服装修复对比视频](https://github.com/yao56879-ai/Bailong-Atelier/releases/download/v1.0.2/BailongAtelier-Before-After.mp4)。
 
 聊天使用本机已登录的 Codex，会向所选服务发送消息，也可能消耗额度。个人设置和历史保存在 `%LOCALAPPDATA%\BailongPet\Rust`。请勿上传个人数据或包含原作素材的安装目录。可选的任务同步可在设置里关闭。
 
