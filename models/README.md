@@ -34,13 +34,13 @@ The editable table contains numeric controls for our clothing and accessories. E
 | 17 | Vertical room for taller hats during ascent |
 | 18 | Optional foreground sleeve polygon for the running arm |
 
-[prepare.py](../pipeline/prepare.py) inserts the resolved source index at position 17 in the runtime format. [head_pose.py](../enhancements/head_pose.py) defines the named fields. [foreground.py](../pipeline/foreground.py) uses the user's own frames to refine cuffs and protect foreground details.
+[prepare.py](../pipeline/prepare.py) inserts the resolved source index at position 17 in the runtime format. The Rust `Pose` structure in [render.rs](../src/render.rs) defines the named fields. [foreground.py](../pipeline/foreground.py) uses the user's own frames to refine cuffs and protect foreground details.
 
 ### 开发者可选步骤 · Optional recalibration
 
 正常安装和构建均使用已校准的定位表。需要重新测量时，在开发环境准备 NumPy、OpenCV 和 SciPy。以下命令使用已经完成安装的本机动作数据，输出新的候选文件。请先在本地比较和回放，确认后再替换定位表、重新构建安装器。不要把已安装的整个目录或动画包提交到 Git。
 
-Normal builds use the reviewed table. For a new fit, use a separate developer environment with NumPy, OpenCV and SciPy. Set `$installed` to an assembled version directory as in the [build guide](../docs/build.md). The command reads local measurements and creates a new candidate. It does not overwrite the installed data or the released table.
+Normal builds use the reviewed table. For a new fit, use a separate developer environment with NumPy, OpenCV and SciPy. Set `$installed` to an assembled version directory such as `D:\Apps\BailongAtelier\1.1.0` (see the [build guide](../docs/build.md)). The command reads local measurements and creates a new candidate. It does not overwrite the installed data or the released table.
 
 ```powershell
 py -3.12 .\calibration\fit.py "$installed" "$env:TEMP\atelier-fit-candidate.json"

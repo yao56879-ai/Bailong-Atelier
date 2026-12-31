@@ -43,12 +43,12 @@ namespace BailongAtelier {
     }
 
     // The distribution carries our extensions and lock files only. Each user's
-    // original archives stay on their machine. No pip, shell commands or elevation.
+    // original ZIP stays on their machine. No pip, shell commands or elevation.
     public sealed class Installer {
         public static readonly Package[] Upstream = Package.Read("upstream.lock");
         public static readonly Package[] Runtime = Package.Read("runtime.lock");
-        public const string Version = "1.0.2";
-        public const string Launcher = "BailongAtelier.exe";
+        public const string Version = "1.1.0";
+        public const string Launcher = "BailongPet.exe";
         public const string Ready = "installed.version";
         public const string Owner = "atelier.version";
         public static readonly string Base = AppDomain.CurrentDomain.BaseDirectory;
@@ -65,8 +65,8 @@ namespace BailongAtelier {
         public bool Complete {
             get {
                 return File.Exists(At(Ready)) && File.ReadAllText(At(Ready)) == Version
-                    && File.Exists(At(Launcher)) && File.Exists(At("runtime/pythonw.exe"))
-                    && File.Exists(At("app/pet.py")) && File.Exists(At("app/costume.motion"));
+                    && File.Exists(At(Launcher)) && File.Exists(At("app/silk/idle.zip"))
+                    && File.Exists(At("app/atelier/idle.loom")) && File.Exists(At("app/costume.motion"));
             }
         }
 
@@ -106,6 +106,7 @@ namespace BailongAtelier {
             // Reuse only packages that match this release's pinned size and SHA-256.
             foreach (var path in new [] {
                 Path.Combine(Base, "deps", file), cache,
+                Path.Combine(Root, "..", "1.0.2", "downloads", file),
                 Path.Combine(Root, "..", "1.0.1", "downloads", file),
                 Path.Combine(Root, "..", "1.0.0", "downloads", file)
             }) {
@@ -158,7 +159,7 @@ namespace BailongAtelier {
                 using (var zip = ZipFile.OpenRead(file)) Extract(zip, At("runtime"));
             }
             File.WriteAllText(At("runtime/python312._pth"),
-                "python312.zip\r\n.\r\n../app\r\n../atelier/pipeline\r\n", Encoding.ASCII);
+                "python312.zip\r\n.\r\n../atelier/pipeline\r\n", Encoding.ASCII);
         }
 
         public static string Quote(string text) {
@@ -166,17 +167,16 @@ namespace BailongAtelier {
             return "\"" + text + "\"";
         }
 
-        void Prepare(string source, string windows) {
+        void Prepare(string windows) {
             var flag = At("atelier/pause.txt");
             File.WriteAllText(flag, "", Encoding.ASCII);
             var info = new ProcessStartInfo {
                 FileName = At("runtime/python.exe"), WorkingDirectory = Root,
-                Arguments = "-B -u -X utf8 atelier/pipeline/install.py . " + Quote(source) + " " + Quote(windows),
+                Arguments = "-B -u -X utf8 atelier/pipeline/install.py . " + Quote(windows),
                 UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true,
                 RedirectStandardError = true, StandardErrorEncoding = Encoding.UTF8,
                 StandardOutputEncoding = Encoding.UTF8
             };
-            info.EnvironmentVariables["QT_QPA_PLATFORM"] = "offscreen";
             using (var p = Process.Start(info)) {
                 var errors = p.StandardError.ReadToEndAsync();
                 bool requested = false;
@@ -186,8 +186,8 @@ namespace BailongAtelier {
                         File.WriteAllText(flag, "pause", Encoding.ASCII);
                         requested = true;
                     }
-                    if (line == "IMPORT") report(20, "读取原版并接入增强功能", "Importing the local archives");
-                    if (line == "CHECK") report(99, "检查衣橱、动作和对话框", "Checking outfits, actions and chat");
+                    if (line == "IMPORT") report(20, "从原版导入动画", "Importing animations");
+                    if (line == "CHECK") report(99, "检查 35 个动作和 7 套服装", "Checking 35 actions and 7 outfits");
                     if (!line.StartsWith("FRAME ") && !line.StartsWith("CLIP ")) continue;
                     string[] parts = line.Split(' ');
                     int done = int.Parse(parts[1]), total = int.Parse(parts[2]);
@@ -203,16 +203,12 @@ namespace BailongAtelier {
             }
         }
 
-        public void Install(string source, string windows) {
+        public void Install(string windows) {
             if (Complete) return;
-            source = Path.GetFullPath(source);
             windows = Path.GetFullPath(windows);
-            report(1, "核对原作者的两个压缩包", "Verifying both original archives");
-            string[] inputs = {source, windows};
-            for (int i = 0; i < inputs.Length; i++) {
-                if (!Upstream[i].Matches(inputs[i]))
-                    throw new InvalidDataException("文件不匹配，请从原作者重新下载。\nDownload the original file again.\n" + Upstream[i].FileName);
-            }
+            report(1, "核对原作者的 Windows 压缩包", "Checking the original Windows ZIP");
+            if (!Upstream[0].Matches(windows))
+                throw new InvalidDataException("请下载原作者的 Windows ZIP 文件。\nDownload the original Windows archive.\n" + Upstream[0].FileName);
             RejectJunction(Root);
             Directory.CreateDirectory(Root);
             if (Directory.EnumerateFileSystemEntries(Root).Any() &&
@@ -226,7 +222,7 @@ namespace BailongAtelier {
                 using (var zip = new ZipArchive(content, ZipArchiveMode.Read)) Extract(zip, Root);
                 RuntimeFiles();
                 CheckPause();
-                Prepare(source, windows);
+                Prepare(windows);
                 File.WriteAllText(At(Ready), Version, Encoding.ASCII);
                 report(100, "安装完成", "Installation complete");
             }

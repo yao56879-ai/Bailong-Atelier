@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Bailong Atelier Setup")]
 [assembly: AssemblyDescription("Local enhancement installer for Bailong Desktop Pet v0.5.1")]
-[assembly: AssemblyVersion("1.0.2.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 namespace BailongAtelier {
     public class SetupWindow : Form {
         const string Official = "https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1";
@@ -19,9 +19,9 @@ namespace BailongAtelier {
         readonly Color border = Color.FromArgb(227, 221, 236);
         readonly Color ok = Color.FromArgb(27, 110, 85);
         readonly float scale;
-        readonly string[] selected = new string[2];
-        readonly Label[] roles = new Label[2], names = new Label[2];
-        readonly Button[] choose = new Button[2];
+        readonly string[] selected = new string[1];
+        readonly Label[] roles = new Label[1], names = new Label[1];
+        readonly Button[] choose = new Button[1];
         readonly Label title, intro, folderLabel, folder, hint, status;
         readonly Button language, primary, browse;
         readonly LinkLabel author;
@@ -62,14 +62,14 @@ namespace BailongAtelier {
             en = english;
             using (Graphics graphics = CreateGraphics()) {
                 var screen = Screen.FromControl(this).WorkingArea;
-                scale = Math.Min(graphics.DpiX / 96f, Math.Min((screen.Width-40) / 660f, (screen.Height-66) / 510f));
+                scale = Math.Min(graphics.DpiX / 96f, Math.Min((screen.Width-40) / 660f, (screen.Height-66) / 438f));
             }
             AutoScaleMode = AutoScaleMode.None;
             DoubleBuffered = true;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(D(660), D(510));
+            ClientSize = new Size(D(660), D(438));
             Font = TypeFace(14, false);
             BackColor = Color.White;
             ForeColor = ink;
@@ -89,27 +89,27 @@ namespace BailongAtelier {
                 catch { MessageBox.Show(Official, Text); }
             };
             Rule(136);
-            for (int row = 0; row < 2; row++) {
-                int k = 1 - row, top = 146 + row*72;
+            for (int row = 0; row < selected.Length; row++) {
+                int k = row, top = 146;
                 roles[k] = Caption(32, top, 470, 25, 15, true);
                 names[k] = Caption(32, top+25, 480, 24, 13, false);
                 choose[k] = ActionButton(528, top+6, 100, 36, false);
                 choose[k].Click += delegate { Pick(k); };
                 Rule(top + 61);
             }
-            folderLabel = Caption(32, 291, 480, 26, 15, true);
-            folder = Caption(32, 317, 475, 24, 13, false);
-            browse = ActionButton(528, 297, 100, 36, false);
+            folderLabel = Caption(32, 219, 480, 26, 15, true);
+            folder = Caption(32, 245, 475, 24, 13, false);
+            browse = ActionButton(528, 225, 100, 36, false);
             browse.Click += delegate { PickFolder(); };
             shortcut = Place(new CheckBox { Checked = true, AutoSize = false, Font = TypeFace(14, false) },
-                34, 350, 565, 28);
-            var track = Place(new Panel { BackColor = soft }, 32, 391, 596, 5);
+                34, 278, 565, 28);
+            var track = Place(new Panel { BackColor = soft }, 32, 319, 596, 5);
             filled = new Panel { BackColor = Brand.Violet, Height = track.Height, Width = 0 };
             track.Controls.Add(filled);
-            status = Caption(32, 408, 424, 30, 14, true);
-            hint = Caption(32, 436, 432, 56, 13, false);
+            status = Caption(32, 336, 424, 30, 14, true);
+            hint = Caption(32, 364, 432, 56, 13, false);
             hint.TextAlign = ContentAlignment.TopLeft;
-            primary = ActionButton(472, 420, 156, 48, true);
+            primary = ActionButton(472, 348, 156, 48, true);
             primary.Click += delegate { Proceed(); };
             AcceptButton = primary;
             FormClosing += delegate(object sender, FormClosingEventArgs e) {
@@ -127,15 +127,14 @@ namespace BailongAtelier {
             }
         }
         void Render() {
-            Text = T("白龙娘增强版安装助手", "Bailong Atelier Setup") + " " + Installer.Version;
-            title.Text = done ? T("衣橱准备好啦", "Your wardrobe is ready") : T("安装白龙娘增强版", "Install Bailong Atelier");
-            intro.Text = T("独立安装，保留原版桌宠和原有设置。", "A separate installation keeps your original pet intact.");
+            Text = T("白龙娘 Rust 安装助手", "Bailong Atelier Setup") + " " + Installer.Version;
+            title.Text = done ? T("衣橱准备好啦", "Your wardrobe is ready") : T("安装白龙娘 Rust 版", "Install Bailong Atelier · Rust");
+            intro.Text = T("从原版导入动画，桌宠由 Rust 独立运行。", "Import your animations and run the standalone Rust pet.");
             language.Text = T("English", "简体中文");
             author.Text = done ? T("查看原作者的 GitHub 发布页 ↗", "Visit the original GitHub release ↗")
-                : T("从原作者 GitHub 下载两个 ZIP，保留压缩包即可 ↗", "Get both ZIPs from the original GitHub release. Keep them zipped. ↗");
+                : T("从原作者 GitHub 下载 Windows 版 ZIP，无需解压 ↗", "Get the original Windows ZIP from GitHub. Keep it zipped. ↗");
             for (int i = 0; i < selected.Length; i++) {
-                string label = i == 1 ? T("Windows 版与角色动画", "Windows app and animations")
-                                      : T("原版源码", "Original source");
+                string label = T("原版 Windows 压缩包", "Original Windows ZIP");
                 roles[i].Text = label;
                 bool found = selected[i] != null;
                 string file = found ? Path.GetFileName(selected[i]) : Installer.Upstream[i].FileName;
@@ -155,23 +154,21 @@ namespace BailongAtelier {
             primary.Enabled = !busy || !job.Pause;
             primary.Text = done ? T("启动白龙娘", "Launch pet") : busy ? (job.Pause ? T("正在暂停", "Pausing") : T("暂停安装", "Pause"))
                 : paused ? T("继续安装", "Resume") : T("开始安装", "Install");
-            string initial = selected[0] != null && selected[1] != null ?
-                T("已找到两个压缩包，安装时会校验文件。", "Both ZIPs found. Setup will verify them.") :
-                T("请选好两个原版压缩包。", "Select both original archives.");
-            status.Text = done ? T("安装完成，右键桌宠可以打开控制面板。", "Installed. Right-click the pet for its controls.") :
+            string initial = selected[0] != null ?
+                T("已找到原版压缩包，安装时会校验文件。", "ZIP found. Setup will verify it.") :
+                T("请选择原作者的 Windows 版 ZIP。", "Select the original Windows ZIP.");
+            status.Text = done ? T("安装完成，右键龙娘就能打开聊天。", "Installed. Right-click the pet to chat.") :
                 busy ? T(statusZh,statusEn) : paused ? T("已暂停，完成的动作会保留。","Paused. Completed clips are saved.") : initial;
             hint.Text = done ? T("请先退出旧版，再启动新版。对话与额度需要登录 Codex。", "Exit the older version before launching. For chat and quota,\nsign in to Codex.") :
                 busy ? T("首次制作可能超过半小时，可以最小化窗口。\n暂停后，已完成的动作会保留。", "First setup can take over 30 minutes. You can minimize\nthis window or pause. Completed clips are saved.") :
-                T("首次安装会下载约 157 MB 运行库，并在本机生成动作。\n建议预留 2 GB 空间。无需安装 Python。", "Setup downloads 157 MB of libraries and fits outfits locally.\nAllow 2 GB of free space. No Python installation needed.");
+                T("首次安装会下载约 76 MB 运行库，并在本机生成动作。\n建议预留 2 GB 空间。无需安装 Python。", "Setup downloads 76 MB of libraries and fits outfits locally.\nAllow 2 GB of free space. No Python installation needed.");
             filled.Width = D(596) * (done ? 100 : progress) / 100;
         }
         void Pick(int i) {
             using (var box = new OpenFileDialog { Filter = "ZIP (*.zip)|*.zip",
                     Title = Installer.Upstream[i].FileName, RestoreDirectory = true }) {
                 if (box.ShowDialog(this) != DialogResult.OK) return;
-                int target = i;
-                if (new FileInfo(box.FileName).Length == Installer.Upstream[1-i].Size) target = 1-i;
-                selected[target] = box.FileName;
+                selected[i] = box.FileName;
                 Discover(Path.GetDirectoryName(box.FileName));
                 Render();
             }
@@ -203,7 +200,7 @@ namespace BailongAtelier {
                 filled.Width = D(596) * value / 100;
             });
         }
-        string ShortcutName { get { return T("白龙娘增强版", "Bailong Atelier") + " " + Installer.Version; } }
+        string ShortcutName { get { return T("白龙娘 Rust", "Bailong Rust") + " " + Installer.Version; } }
         void MakeShortcut() {
             string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
             if (String.IsNullOrWhiteSpace(desktop)) throw new IOException();
@@ -224,8 +221,8 @@ namespace BailongAtelier {
                 MessageBox.Show(this, error.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             } else if (done && shortcut.Checked) {
                 try { MakeShortcut(); }
-                catch { MessageBox.Show(this, T("已有同名快捷方式或桌面不可写。点“打开目录”即可找到 BailongAtelier.exe。",
-                    "Shortcut already exists or desktop is unavailable. Click Open for BailongAtelier.exe."), Text); }
+                catch { MessageBox.Show(this, T("已有同名快捷方式或桌面不可写。点“打开目录”即可找到 BailongPet.exe。",
+                    "Shortcut already exists or desktop is unavailable. Click Open for BailongPet.exe."), Text); }
             }
         }
         void Proceed() {
@@ -238,7 +235,7 @@ namespace BailongAtelier {
                 } catch (Exception e) { MessageBox.Show(this, e.Message, Text); }
                 return;
             }
-            for (int i = 1; i >= 0; --i) {
+            for (int i = 0; i < selected.Length; i++) {
                 if (!File.Exists(selected[i])) Pick(i);
                 if (!File.Exists(selected[i])) return;
             }
@@ -248,7 +245,7 @@ namespace BailongAtelier {
             Render();
             ThreadPool.QueueUserWorkItem(delegate {
                 Exception failure = null;
-                try { job.Install(selected[0], selected[1]); }
+                try { job.Install(selected[0]); }
                 catch (Exception error) { failure = error; }
                 BeginInvoke((Action)delegate { Finish(failure); });
             });

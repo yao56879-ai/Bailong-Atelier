@@ -1,0 +1,32 @@
+[package]
+name = "bailong-pet"
+version = "1.1.0"
+edition = "2024"
+publish = false
+description = "White Dragon desktop pet for Windows"
+
+[[bin]]
+name = "BailongPet"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock","std"] }
+fastrand = "2"
+image-webp = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny-skia = "0.11"
+winreg = "0.55"
+zip = { version = "4", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation", "Win32_System_LibraryLoader", "Win32_System_Threading",
+  "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_Com", "Win32_System_Ole", "Win32_Security", "Win32_Storage_Packaging_Appx",
+  "Win32_Graphics_Gdi", "Win32_Graphics_Dwm",
+  "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_Ime", "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_Media_Audio", "Win32_Media_Multimedia", "Win32_Networking_WinHttp" ] }
+
+[profile.release]
+strip = "debuginfo"

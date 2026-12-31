@@ -1,15 +1,11 @@
-# 原作与许可 · Attribution
+# 许可与致谢 · Credits and notices
 
-[白龙桌宠](https://github.com/jingh12312-rgb/bailong-desktop-pet) 由 [jingh12312-rgb](https://github.com/jingh12312-rgb) 发布。感谢原作者提供原版桌宠、角色、动画与对话功能。请从[原作者的 v0.5.1 发布页](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1) 获取两个原版压缩包，并阅读其 [README](https://github.com/jingh12312-rgb/bailong-desktop-pet#readme) 与 [ASSETS.md](https://github.com/jingh12312-rgb/bailong-desktop-pet/blob/main/ASSETS.md)。
+[白龙桌宠](https://github.com/jingh12312-rgb/bailong-desktop-pet)由 [jingh12312-rgb](https://github.com/jingh12312-rgb) 发布。Bailong Atelier 是独立的社区项目，和原作者没有隶属关系。我们维护 Rust 桌宠、服装处理工具和安装助手。仓库与发布附件均不含原版程序、源码、角色动画、预计算的动作缓存或登录凭据。
 
-本仓库独立开发的安装器、扩展和文档使用 MIT 许可证。安装工具在用户的设备上导入其本地副本。MIT 许可不覆盖原版的代码、可执行程序、角色、动画、声音、派生图像或生成的动作缓存。请勿把安装完成的整个目录作为开源包重新发布。Python、Qt、PySide、NumPy、OpenCV、ONNX Runtime、Pillow、psutil 及其他依赖服从各自的许可，安装器直接使用官方分发包并保留其许可文件。
+The original [Bailong Desktop Pet](https://github.com/jingh12312-rgb/bailong-desktop-pet) is by [jingh12312-rgb](https://github.com/jingh12312-rgb). This independent project maintains the Rust application, garment processing tools and setup assistant. No upstream app, source code, character animation, precomputed animation cache or account credentials ship in this repository or its releases.
 
-感谢原作者。本项目由社区独立维护，与原作者或 OpenAI 没有官方隶属关系。
-
-## English
-
-The original [Bailong Desktop Pet](https://github.com/jingh12312-rgb/bailong-desktop-pet) is published by [jingh12312-rgb](https://github.com/jingh12312-rgb). We thank the original author for the pet, character, animation and chat functionality. Obtain both archives from the [author's v0.5.1 release](https://github.com/jingh12312-rgb/bailong-desktop-pet/releases/tag/v0.5.1). See the upstream [README](https://github.com/jingh12312-rgb/bailong-desktop-pet#readme) and [asset terms](https://github.com/jingh12312-rgb/bailong-desktop-pet/blob/main/ASSETS.md).
-
-The MIT license covers the independent installer, extensions and documentation in this repository. The installer imports your local copies on your computer. This license grants no rights to the original source, executables, character, animation, sounds, derived pictures or generated animation caches. Do not republish your assembled installation as an open-source bundle. Python, Qt, PySide, NumPy, OpenCV, ONNX Runtime, Pillow, psutil and other dependencies retain their respective licenses. The installer uses official packages and preserves their license files.
-
-This is an independent community project with no official affiliation with the upstream author or OpenAI.
+- 本项目自有代码按 [MIT](LICENSE) 授权。原角色、动画与其他第三方内容不在此授权范围。使用前请阅读原作者的 [ASSETS.md](https://github.com/jingh12312-rgb/bailong-desktop-pet/blob/v0.5.1/ASSETS.md)。请勿分享已安装目录、动画、截图素材包或导入生成的缓存。
+- The [MIT license](LICENSE) covers our code. It does not grant rights to the character, animations or other third-party material. Review the original [asset terms](https://github.com/jingh12312-rgb/bailong-desktop-pet/blob/v0.5.1/ASSETS.md) before use. Do not redistribute your installation directory, animations or generated caches.
+- 用户自行从原作者下载 Windows ZIP。助手在本机核验并导入动画、FFmpeg 及随附声明。安装所用 Python、NumPy、OpenCV 和 ONNX Runtime 由用户端按 [runtime.lock](installer/runtime.lock) 下载校验，各自许可证随包保留。
+- The installer verifies your copy of the author's Windows ZIP. FFmpeg, animation files and accompanying notices are extracted locally. Setup fetches and verifies Python, NumPy, OpenCV and ONNX Runtime as listed in [runtime.lock](installer/runtime.lock). Their licenses remain in the downloaded packages.
+- [Rust dependency notices](THIRD_PARTY_NOTICES.txt) · [Kenney interface sound / CC0](assets/Kenney-License.txt) · [Garment model notes](models/README.md)

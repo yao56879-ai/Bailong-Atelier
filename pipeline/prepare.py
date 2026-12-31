@@ -83,14 +83,14 @@ def cached(root, name, count, *, legacy=False):
 
 
 def previous_cache(root, name, count):
-    for version in ("1.0.1", "1.0.0"):
+    for version in ("1.0.2", "1.0.1", "1.0.0"):
         previous = root.parent / version
         if previous != root and all(
             (previous / marker).is_file()
             and (previous / marker).read_bytes() == version.encode("ascii")
             for marker in ("atelier.version", "installed.version")
         ):
-            old = cached(previous, name, count, legacy=True)
+            old = cached(previous, name, count, legacy=version != "1.0.2")
             if old:
                 return old
 
@@ -107,7 +107,12 @@ def build(root, clip, nets, count, offset, total, poses):
     if old:
         shutil.copyfile(old[0], frames)
         shutil.copyfile(old[1], fields)
-        if old[2].read_text("ascii").split() != [str(count), sha(frames), sha(fields)]:
+        verified = [str(count), sha(frames), sha(fields)]
+        tokens = old[2].read_text("ascii").split()
+        if name in spans and tokens == verified + ["foreground-v2"]:
+            receipt.write_text(" ".join(tokens), encoding="ascii")
+            return
+        if tokens != verified:
             old = None
     if not old:
         generate(root, clip, nets, count, offset, total, frames, fields)
